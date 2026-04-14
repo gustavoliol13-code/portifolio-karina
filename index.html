@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Karina Vale — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#07070f;--bg2:#0d0d1c;--bg3:#12121f;
+  --fg:#eeeaff;--muted:#6b6880;--accent:#c8a97e;
+  --g1:#a78bfa;--g2:#34d399;--g3:#fb923c;
+  --g4:#60a5fa;--g5:#f472b6;--g6:#22d3ee;
+  --card:#111126;--border:rgba(200,169,126,.12);
+  --r:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'Poppins',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px}
+
+/* ─── LANG ─── */
+#lang-sw{position:fixed;top:14px;right:16px;z-index:10000;display:flex;align-items:center;gap:6px;background:rgba(7,7,15,.92);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:40px;padding:5px 10px}
+.lb{background:none;border:none;cursor:pointer;font-size:1.3rem;opacity:.35;transition:all .3s;border-radius:50%;padding:2px;line-height:1}
+.lb.on{opacity:1;transform:scale(1.15)}
+.lb:hover{opacity:.8}
+.ld{width:1px;height:14px;background:var(--border)}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;z-index:9999;padding:14px 28px;display:flex;align-items:center;background:linear-gradient(to bottom,rgba(7,7,15,.97),transparent);backdrop-filter:blur(6px);transition:background .3s}
+nav.scrolled{background:rgba(7,7,15,.97);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:1rem;color:var(--accent);text-decoration:none;font-style:italic;font-weight:600;letter-spacing:.02em}
+.nav-links{display:flex;gap:22px;list-style:none;margin-left:auto;margin-right:70px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.72rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--accent);transition:width .25s}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a:hover::after{width:100%}
+@media(max-width:768px){.nav-links{display:none}nav{padding:12px 18px}}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:100px 28px 60px;text-align:center}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.04) 1px,transparent 1px);background-size:50px 50px}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.2;animation:orb 10s ease-in-out infinite}
+.o1{width:500px;height:500px;background:radial-gradient(circle,var(--g1),transparent);top:-100px;left:-80px}
+.o2{width:400px;height:400px;background:radial-gradient(circle,var(--accent),transparent);bottom:-80px;right:-80px;animation-delay:-5s}
+.o3{width:300px;height:300px;background:radial-gradient(circle,var(--g5),transparent);top:40%;left:60%;animation-delay:-2s}
+@keyframes orb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-30px) scale(1.05)}66%{transform:translate(-15px,15px) scale(.95)}}
+.hero-content{position:relative;z-index:2;max-width:820px}
+.hero-eyebrow{font-size:.72rem;color:var(--accent);letter-spacing:.22em;text-transform:uppercase;margin-bottom:18px;opacity:0;animation:up .8s .3s forwards;font-family:monospace}
+.hero-name{font-size:clamp(3.5rem,10vw,8rem);font-weight:900;line-height:.9;letter-spacing:-.03em;margin-bottom:18px;opacity:0;animation:up .8s .5s forwards}
+.hero-name .stroke{-webkit-text-stroke:1px var(--accent);color:transparent;font-style:italic}
+.hero-sub{font-size:clamp(.95rem,1.8vw,1.15rem);color:var(--muted);max-width:580px;margin:0 auto 32px;opacity:0;animation:up .8s .7s forwards;font-weight:300;line-height:1.85}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:up .8s .9s forwards}
+.bp{padding:13px 30px;background:var(--accent);color:#07070f;text-decoration:none;font-weight:600;font-size:.85rem;border-radius:50px;transition:all .3s;letter-spacing:.04em}
+.bp:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(200,169,126,.3)}
+.bg{padding:13px 30px;background:transparent;color:var(--fg);text-decoration:none;font-weight:500;font-size:.85rem;border-radius:50px;border:1px solid var(--border);transition:all .3s;letter-spacing:.04em}
+.bg:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+.scroll-ind{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--muted);font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;font-family:monospace;opacity:0;animation:fade .8s 1.6s forwards}
+.scroll-line{width:1px;height:50px;background:linear-gradient(var(--accent),transparent);animation:pulse 2s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* ─── ABOUT ─── */
+.about-inner{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start;max-width:1100px;margin:0 auto}
+@media(max-width:768px){.about-inner{grid-template-columns:1fr;gap:28px}}
+.avatar{width:100%;max-width:360px;aspect-ratio:3/4;border-radius:20px;background:linear-gradient(135deg,var(--card) 0%,rgba(200,169,126,.1) 100%);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);font-family:monospace;font-size:.72rem;position:relative;overflow:hidden}
+.avatar::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 35% 35%,rgba(167,139,250,.15),transparent 60%)}
+.avatar-icon{font-size:4rem;opacity:.3}
+.langs{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lp{display:flex;align-items:center;gap:6px;padding:5px 12px;background:var(--card);border:1px solid var(--border);border-radius:50px;font-size:.78rem;transition:border-color .3s}
+.lp:hover{border-color:var(--accent)}
+.lv{font-family:monospace;font-size:.62rem;color:var(--muted)}
+.mission{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:30px;position:relative;overflow:hidden;margin-bottom:20px}
+.mission::before{content:'"';position:absolute;top:-15px;left:20px;font-size:10rem;color:var(--accent);opacity:.06;line-height:1;font-family:Georgia,serif}
+.mission p{font-size:.95rem;font-weight:300;line-height:1.95;font-style:italic;position:relative;z-index:1}
+.mission p strong{color:var(--accent);font-style:normal;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{text-align:center;padding:16px 8px;background:var(--card);border:1px solid var(--border);border-radius:12px;transition:border-color .3s}
+.stat:hover{border-color:var(--accent)}
+.sn{font-size:1.9rem;font-weight:900;color:var(--accent);display:block;line-height:1;margin-bottom:4px;font-family:monospace}
+.sl{font-size:.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+
+/* ─── SECTIONS COMMON ─── */
+.sec{padding:80px 28px;max-width:1200px;margin:0 auto}
+.sec-label{font-family:monospace;font-size:.68rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.sec-label::before{content:'';display:block;width:24px;height:1px;background:var(--accent)}
+.sec-title{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.08;margin-bottom:36px;letter-spacing:-.02em}
+.sec-title em{font-style:italic;color:var(--accent)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--r),transform .7s var(--r)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ─── MARQUEE ─── */
+.mq-wrap{overflow:hidden;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg2);margin:0}
+.mq-track{display:flex;gap:28px;animation:mq 30s linear infinite;width:max-content}
+.mq-item{font-weight:700;font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;display:flex;align-items:center;gap:12px}
+.mq-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── TIMELINE ─── */
+.tl-container{position:relative;padding-left:36px}
+.tl-container::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:1px;background:linear-gradient(var(--accent),var(--g4) 50%,transparent)}
+.tl-year-lbl{font-family:monospace;font-size:.68rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;position:relative}
+.tl-year-lbl::before{content:'';position:absolute;left:-30px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,var(--accent),rgba(200,169,126,.1));border:1px solid var(--accent);box-shadow:0 0 14px rgba(200,169,126,.5)}
+.tl-group{margin-bottom:32px}
+.tl-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:10px;position:relative;overflow:hidden;transition:all .4s var(--r)}
+.tl-card:hover{border-color:rgba(200,169,126,.3);transform:translateX(6px);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.tl-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:14px 0 0 14px;background:var(--tl-c,var(--accent))}
+.tl-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.tl-icon{font-size:1.3rem;flex-shrink:0;line-height:1.3}
+.tl-info{flex:1;min-width:0}
+.tl-title{font-size:.94rem;font-weight:700;line-height:1.25;margin-bottom:2px}
+.tl-role{font-size:.75rem;color:var(--muted);font-weight:500}
+.tl-desc{font-size:.8rem;color:var(--muted);line-height:1.7;margin-top:6px}
+.tl-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.badge{padding:2px 8px;border-radius:5px;font-size:.62rem;font-family:monospace;letter-spacing:.06em;border:1px solid}
+.status-done{background:rgba(200,169,126,.07);border-color:rgba(200,169,126,.25);color:var(--accent)}
+.status-ongoing{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.25);color:#34d399}
+.status-building{background:rgba(96,165,250,.07);border-color:rgba(96,165,250,.25);color:var(--g4)}
+@media(max-width:600px){.tl-container{padding-left:24px}.tl-year-lbl::before{left:-20px;width:14px;height:14px}.tl-container::before{left:6px}}
+
+/* ─── NEURAL SECTION ─── */
+.neural-sec{background:var(--bg);padding:80px 0 60px;position:relative;overflow:hidden}
+.neural-header{padding:0 28px;max-width:1200px;margin:0 auto 28px}
+.n-hint{font-size:.82rem;color:var(--muted);max-width:650px;line-height:1.7;margin-top:-20px;margin-bottom:24px}
+.n-legend{display:flex;flex-wrap:wrap;gap:10px;padding:0 28px;max-width:1200px;margin:0 auto 24px}
+.leg-i{display:flex;align-items:center;gap:6px;font-size:.68rem;font-family:monospace;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.leg-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+
+/* Neural Canvas */
+.n-canvas-wrap{position:relative;width:100%;min-height:820px;overflow:hidden}
+#n-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.exp-node{position:absolute;transform:translate(-50%,-50%);cursor:pointer;transition:transform .25s;z-index:4}
+.exp-node:hover,.exp-node.sel,.exp-node.lit{transform:translate(-50%,-50%) scale(1.2)}
+.exp-node.dim{opacity:.25}
+.exp-circle{border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;transition:box-shadow .3s}
+.exp-year{font-family:monospace;font-size:9px;font-weight:700;opacity:.8;position:absolute;top:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.58rem;color:inherit}
+.exp-lbl{font-size:.6rem;font-family:monospace;color:var(--muted);position:absolute;top:calc(100%+5px);left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center;pointer-events:none;line-height:1.2;max-width:80px;white-space:normal;text-align:center}
+.exp-node:hover .exp-lbl,.exp-node.sel .exp-lbl,.exp-node.lit .exp-lbl{color:var(--fg)}
+.corpo-node{position:absolute;transform:translate(-50%,-50%);z-index:5;cursor:pointer}
+.corpo-inner{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(200,169,126,.35),rgba(200,169,126,.05));border:1.5px solid rgba(200,169,126,.5);display:flex;align-items:center;justify-content:center;animation:corpoPulse 3s ease-in-out infinite;position:relative}
+.corpo-inner::before{content:'';position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(200,169,126,.12);animation:corpoPulse 3s ease-in-out infinite .6s}
+.corpo-inner::after{content:'';position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(200,169,126,.06);animation:corpoPulse 3s ease-in-out infinite 1.2s}
+@keyframes corpoPulse{0%,100%{box-shadow:0 0 0 0 rgba(200,169,126,.12)}50%{box-shadow:0 0 0 16px rgba(200,169,126,0)}}
+.corpo-lbl{font-size:.65rem;font-style:italic;color:var(--accent);text-align:center;font-weight:600;line-height:1.3;padding:4px}
+.axon-node{position:absolute;transform:translate(-50%,-50%);z-index:4;cursor:pointer;transition:transform .25s}
+.axon-node:hover{transform:translate(-50%,-50%) scale(1.06)}
+.axon-box{border-radius:12px;padding:7px 12px;border:1px solid;background:rgba(0,0,0,.3);backdrop-filter:blur(4px);transition:box-shadow .3s;min-width:120px;max-width:150px}
+.axon-n{font-family:monospace;font-size:.58rem;opacity:.7}
+.axon-t{font-size:.72rem;font-weight:600;line-height:1.25}
+.yr-marker{position:absolute;font-family:monospace;font-size:.6rem;color:rgba(200,169,126,.25);letter-spacing:.08em;pointer-events:none;z-index:1}
+
+/* Mobile fallback for neural */
+.n-mobile{display:none;padding:20px 28px;max-width:1200px;margin:0 auto}
+@media(max-width:900px){.n-canvas-wrap{display:none}.n-mobile{display:block}}
+.nm-yr{font-family:monospace;font-size:.68rem;color:var(--accent);letter-spacing:.12em;margin-top:24px;margin-bottom:10px;text-transform:uppercase}
+.nm-card{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin-bottom:8px;background:var(--card);border:1px solid var(--border);border-radius:10px}
+.nm-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.nm-title{font-size:.84rem;font-weight:600;margin-bottom:2px}
+.nm-role{font-size:.72rem;color:var(--muted)}
+
+/* Corpo text */
+.corpo-text{padding:48px 28px;max-width:800px;margin:0 auto;text-align:center}
+.corpo-text blockquote{font-style:italic;font-size:clamp(.95rem,1.8vw,1.1rem);line-height:1.95;font-weight:300}
+.corpo-text blockquote p{margin-bottom:18px}
+.corpo-text blockquote p:last-child{margin-bottom:0}
+.corpo-text blockquote strong{color:var(--accent);font-style:normal;font-weight:600}
+
+/* ─── TOOLTIP ─── */
+#tooltip{position:fixed;z-index:20000;max-width:320px;background:rgba(10,10,22,.97);border:1px solid var(--border);border-radius:14px;padding:16px 18px;pointer-events:none;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;backdrop-filter:blur(16px);box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#tooltip.show{opacity:1;transform:translateY(0)}
+.tt-g{font-family:monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block}
+.tt-title{font-size:.95rem;font-weight:700;margin-bottom:3px;line-height:1.25}
+.tt-role{font-size:.75rem;color:var(--muted);margin-bottom:8px}
+.tt-desc{font-size:.8rem;line-height:1.65;color:var(--fg)}
+.tt-axons{margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:5px}
+.tt-ax{padding:2px 8px;border-radius:6px;font-size:.63rem;font-family:monospace;letter-spacing:.05em;border:1px solid}
+.tt-combo{margin-top:10px;padding:10px;background:rgba(200,169,126,.07);border:1px solid rgba(200,169,126,.2);border-radius:8px;font-size:.8rem;line-height:1.65}
+.tt-combo-hd{font-family:monospace;font-size:.62rem;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block}
+.tt-hint{font-family:monospace;font-size:.62rem;color:var(--muted);margin-top:8px}
+
+/* ─── PROJECTS ─── */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:22px;position:relative;overflow:hidden;transition:all .4s var(--r)}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--g4));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.card:hover::before{transform:scaleX(1)}
+.card:hover{border-color:rgba(200,169,126,.3);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.card-icon{font-size:1.7rem;margin-bottom:10px}
+.c-tag{display:inline-block;padding:2px 10px;background:rgba(200,169,126,.09);border:1px solid rgba(200,169,126,.18);border-radius:20px;font-size:.62rem;font-family:monospace;color:var(--accent);margin-bottom:10px;letter-spacing:.06em}
+.c-title{font-size:1.1rem;font-weight:700;margin-bottom:6px;line-height:1.3}
+.c-desc{font-size:.82rem;color:var(--muted);line-height:1.7}
+.c-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+.c-t{padding:2px 8px;background:rgba(126,184,200,.07);border-radius:4px;font-size:.65rem;font-family:monospace;color:var(--g4)}
+
+/* ─── HACKATHONS ─── */
+.hacks{display:flex;flex-direction:column;gap:10px}
+.hack{display:flex;align-items:flex-start;gap:16px;padding:16px 18px;background:var(--card);border:1px solid var(--border);border-radius:12px;transition:all .3s}
+.hack:hover{border-color:rgba(200,169,126,.3);transform:translateX(5px)}
+.hack-b{min-width:44px;height:44px;background:rgba(200,169,126,.08);border:1px solid rgba(200,169,126,.18);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+.hack-t{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.hack-s{font-size:.75rem;color:var(--muted);margin-bottom:6px}
+.hack-r{display:inline-block;padding:2px 8px;background:rgba(96,165,250,.08);border:1px solid rgba(96,165,250,.2);border-radius:4px;font-family:monospace;font-size:.62rem;color:var(--g4)}
+
+/* ─── HONORS ─── */
+.honors{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.hon{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:10px;transition:border-color .3s}
+.hon:hover{border-color:rgba(200,169,126,.28)}
+.hon-ic{font-size:1.35rem;min-width:1.8rem}
+.hon-t{font-size:.82rem;color:var(--muted);line-height:1.5}
+.hon-t strong{color:var(--fg);font-weight:600;display:block;margin-bottom:2px}
+
+/* ─── SKILLS ─── */
+.sg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.sg{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.sg-h{font-family:monospace;font-size:.65rem;color:var(--accent);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.sk-tags{display:flex;flex-wrap:wrap;gap:5px}
+.sk{padding:3px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:6px;font-size:.72rem;color:var(--fg);transition:all .2s;cursor:default}
+.sk:hover{background:rgba(200,169,126,.09);border-color:rgba(200,169,126,.28);color:var(--accent)}
+
+/* ─── CONTACT ─── */
+.contact-sec{text-align:center;padding:80px 28px 100px;max-width:none}
+.contact-email{font-size:clamp(1.4rem,4vw,2.5rem);font-weight:700;color:var(--accent);text-decoration:none;display:inline-block;margin:16px 0;position:relative;transition:transform .3s}
+.contact-email::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:2px;background:var(--accent);transition:width .3s}
+.contact-email:hover{transform:scale(1.02)}
+.contact-email:hover::after{width:100%}
+.cloc{font-size:.85rem;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ─── FOOTER ─── */
+footer{border-top:1px solid var(--border);padding:20px 28px;text-align:center;color:var(--muted);font-size:.72rem;font-family:monospace;letter-spacing:.05em}
+
+/* ─── CURSOR ─── */
+#cur{width:18px;height:18px;border:1px solid var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:transform .12s,border-color .3s}
+@media(max-width:768px){#cur{display:none}}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+
+<!-- LANG -->
+<div id="lang-sw">
+  <button class="lb on" id="bn-en" onclick="setL('en')">🇺🇸</button>
+  <div class="ld"></div>
+  <button class="lb" id="bn-pt" onclick="setL('pt')">🇧🇷</button>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Karina Vale</a>
+  <ul class="nav-links">
+    <li><a href="#about" data-t="nav-about">About</a></li>
+    <li><a href="#timeline" data-t="nav-tl">Timeline</a></li>
+    <li><a href="#neural" data-t="nav-neural">Neural Story</a></li>
+    <li><a href="#projects" data-t="nav-proj">Projects</a></li>
+    <li><a href="#skills" data-t="nav-sk">Skills</a></li>
+    <li><a href="#contact" data-t="nav-con">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home" style="max-width:none;padding:100px 28px 60px">
+  <div class="hero-grid"></div>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" data-t="h-ey">Builder · Researcher · Human First</p>
+    <h1 class="hero-name"><span style="display:block">Karina</span><span class="stroke">Vale</span></h1>
+    <p class="hero-sub" data-t="h-sub">I build what I didn't have access to growing up — systems that help people understand themselves before making life-defining decisions.</p>
+    <div class="btns">
+      <a href="#neural" class="bp" data-t="h-cta1">Explore My Story</a>
+      <a href="#contact" class="bg" data-t="h-cta2">Get in Touch</a>
+    </div>
+  </div>
+  <div class="scroll-ind"><div class="scroll-line"></div><span data-t="scroll">scroll</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq-wrap"><div class="mq-track">
+  <div class="mq-item"><span class="mq-dot"></span><span>NASA Space Apps — Top 13%</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>LALA Fellow 2026</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>SelfScope Founder</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>480+ Interviews</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>NeuroDiplomacy — 87% Improvement</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>3,000+ Changemakers</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>São Paulo → World</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>NASA Space Apps — Top 13%</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>LALA Fellow 2026</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>SelfScope Founder</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>480+ Interviews</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>NeuroDiplomacy — 87% Improvement</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>3,000+ Changemakers</span></div>
+  <div class="mq-item"><span class="mq-dot"></span><span>São Paulo → World</span></div>
+</div></div>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="reveal">
+    <p class="sec-label" data-t="s-about">About</p>
+    <h2 class="sec-title" data-t="about-t">A single <em>mission.</em><br>Many expressions.</h2>
+  </div>
+  <div class="about-inner reveal">
+    <div>
+      <div class="avatar"><div class="avatar-icon">🌟</div><span>Karina Vale</span><span style="font-size:.68rem">São Paulo, Brasil</span></div>
+      <div class="langs">
+        <div class="lp"><span>🇧🇷</span><span>Português</span><span class="lv">Nativo</span></div>
+        <div class="lp"><span>🇺🇸</span><span>English</span><span class="lv">C1</span></div>
+        <div class="lp"><span>🇪🇸</span><span>Español</span><span class="lv">Básico</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="mission">
+        <p data-t="mission">I build what I didn't have access to growing up: <strong>systems that help people understand themselves</strong> before making life-defining decisions. My experiences — spanning hackathons, behavioral research, HR, and socioemotional development — are not isolated, but part of a single trajectory: <strong>understanding how individuals navigate pressure, uncertainty, and complex systems.</strong> What connects all my work is a single mission — to democratize access to cognitive tools so that young people can make <strong>conscious, informed decisions</strong> and transform their trajectories.</p>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><span class="sn" data-cnt="480">0</span><span class="sl" data-t="st1">+ Interviews</span></div>
+        <div class="stat reveal" style="transition-delay:.08s"><span class="sn" data-cnt="75">0</span><span class="sl" data-t="st2">+ MUN Delegates</span></div>
+        <div class="stat reveal" style="transition-delay:.16s"><span class="sn" data-cnt="3000">0</span><span class="sl" data-t="st3">+ Network</span></div>
+        <div class="stat reveal" style="transition-delay:.24s"><span class="sn" data-cnt="5">0</span><span class="sl" data-t="st4">+ Hackathons</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="sec" id="timeline" style="max-width:900px">
+  <div class="reveal">
+    <p class="sec-label" data-t="s-tl">My Journey</p>
+    <h2 class="sec-title" data-t="tl-t">A story told in <em>chapters.</em></h2>
+  </div>
+  <div class="tl-container" id="tl-root"></div>
+</section>
+
+<!-- NEURAL SECTION -->
+<section class="neural-sec" id="neural">
+  <div class="neural-header reveal">
+    <p class="sec-label" data-t="s-neural">Neural Story</p>
+    <h2 class="sec-title" data-t="neural-t">Every experience is a <em>synapse.</em></h2>
+    <p class="n-hint" data-t="n-hint">Hover any node to see its neural connections and info. Click to lock it — then click another node to fire a synapse and discover how those experiences created a project.</p>
+  </div>
+  <div class="n-legend reveal" id="n-legend">
+    <div class="leg-i"><div class="leg-dot" style="background:var(--g1)"></div><span data-t="g1n">Debate & MUN</span></div>
+    <div class="leg-i"><div class="leg-dot" style="background:var(--g2)"></div><span data-t="g2n">Self-Knowledge</span></div>
+    <div class="leg-i"><div class="leg-dot" style="background:var(--g3)"></div><span data-t="g3n">Hackathons</span></div>
+    <div class="leg-i"><div class="leg-dot" style="background:var(--g4)"></div><span data-t="g4n">HR & Talent</span></div>
+    <div class="leg-i"><div class="leg-dot" style="background:var(--g5)"></div><span data-t="g5n">Community</span></div>
+    <div class="leg-i"><div class="leg-dot" style="background:var(--g6)"></div><span data-t="g6n">Technology</span></div>
+    <div class="leg-i"><div class="leg-dot" style="background:var(--accent)"></div><span data-t="cn">Corpo Celular</span></div>
+    <div class="leg-i"><div class="leg-dot" style="background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3)"></div><span data-t="an">Projects (Axons)</span></div>
+  </div>
+
+  <div class="n-canvas-wrap" id="n-canvas">
+    <svg id="n-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <!-- Nodes injected by JS -->
+  </div>
+
+  <!-- Mobile fallback -->
+  <div class="n-mobile" id="n-mobile"></div>
+
+  <!-- Corpo Celular text -->
+  <div class="corpo-text reveal">
+    <p class="sec-label" style="justify-content:center;margin-bottom:16px"><span data-t="s-corpo">Synthesis · Corpo Celular</span></p>
+    <blockquote>
+      <p data-t="ct1">Tudo o que vivi me ensinou uma verdade simples e incômoda: <strong>ninguém falha por falta de talento</strong>. Falham por falta de um sistema que as ajude a se entender antes de decidir.</p>
+      <p data-t="ct2">O debate me mostrou como a emoção sequestra a razão. O autoconhecimento me deu o mapa para navegar dentro de mim. Os hackathons me ensinaram a <strong>construir soluções quando o tempo é inimigo</strong>. O RH me entregou a lente para enxergar potencial onde outros veem currículo. E a comunidade me revelou a urgência: há pessoas inteligentes, motivadas e sozinhas — esperando apenas uma chave que nunca chega.</p>
+      <p data-t="ct3">Por isso, <strong>construo sistemas</strong>. Sistemas que ensinam alguém a se ler primeiro, a ler o ambiente onde vive, e então a agir. Ferramentas para quem nunca teve acesso — nem a um roteiro, nem a uma rede, nem a permissão para sonhar.</p>
+      <p data-t="ct4">Seja numa competição internacional, numa escolha profissional, numa crise emocional ou numa sala de aula: meu trabalho é <strong>devolver agência</strong>. Porque quando uma pessoa aprende a transformar sua própria trajetória, ela não muda só a si mesma. Ela planta o método que uma geração inteira vai repetir.</p>
+    </blockquote>
+  </div>
+</section>
+
+<!-- TOOLTIP -->
+<div id="tooltip"></div>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="reveal"><p class="sec-label" data-t="s-proj">Key Projects</p><h2 class="sec-title" data-t="proj-t">Building systems for <em>human clarity.</em></h2></div>
+  <div class="cards">
+    <div class="card reveal"><div class="card-icon">🧠</div><div class="c-tag" data-t="p1t">Founder · 2025–Present</div><div class="c-title">SelfScope</div><div class="c-desc" data-t="p1d">Free socioemotional initiative for underserved youth in peripheral São Paulo. 6-module program: emotional literacy, pattern recognition, regulation, and decision-making under pressure.</div><div class="c-tags"><span class="c-t">Behavioral Psychology</span><span class="c-t">Curriculum Design</span><span class="c-t">Free Access</span></div></div>
+    <div class="card reveal" style="transition-delay:.08s"><div class="card-icon">🚀</div><div class="c-tag" data-t="p2t">Founder · 2026–Present</div><div class="c-title" data-t="p2ttl">EdTech Career Platform</div><div class="c-desc" data-t="p2d">Innovative professional consciousness development platform — teaching people how they work, how different work environments operate, and how to make strategic career decisions aligned with who they actually are. 4-model proprietary framework. 5-stage journey.</div><div class="c-tags"><span class="c-t">EdTech</span><span class="c-t">Career Design</span><span class="c-t">Systems Thinking</span></div></div>
+    <div class="card reveal" style="transition-delay:.16s"><div class="card-icon">🧬</div><div class="c-tag" data-t="p3t">Founder · 2025–Present</div><div class="c-title">NeuroDiplomacy</div><div class="c-desc" data-t="p3d">Cognitive performance research integrating emotional regulation and neuroscience into MUN debate training. 75+ delegates. Control, placebo & experimental groups. 87% measured improvement under high-stress conditions.</div><div class="c-tags"><span class="c-t">Neuroscience</span><span class="c-t">Research Design</span><span class="c-t">87% Improvement</span></div></div>
+    <div class="card reveal" style="transition-delay:.24s"><div class="card-icon">💼</div><div class="c-tag" data-t="p4t">Co-Founder · 2025–Present</div><div class="c-title" data-t="p4ttl">Career Development Hub</div><div class="c-desc" data-t="p4d">Free career hub within M60 (12,000+ members). Training 300+ in EQ and soft skills. Mock interview infrastructure. Connecting community to LALA Fellowship, hackathons, and international programs.</div><div class="c-tags"><span class="c-t">Community</span><span class="c-t">EQ Training</span><span class="c-t">300+ Members</span></div></div>
+    <div class="card reveal" style="transition-delay:.32s"><div class="card-icon">📖</div><div class="c-tag" data-t="p5t">Founder · 2025–Present</div><div class="c-title" data-t="p5ttl">Living Libraries</div><div class="c-desc" data-t="p5d">Intergenerational exchange pairing 150 seniors with 80 youth. 1,500+ handmade items donated. Transformed economic barriers into bidirectional learning model. Women who described themselves as "just grandmothers" became recognized knowledge-bearers.</div><div class="c-tags"><span class="c-t">Social Impact</span><span class="c-t">230 Participants</span></div></div>
+    <div class="card reveal" style="transition-delay:.4s"><div class="card-icon">🌐</div><div class="c-tag" data-t="p6t">Co-Founder · 2025–Present</div><div class="c-title">NeuroHub — M60</div><div class="c-desc" data-t="p6d">Co-founded NeuroHub within M60 (12,000 members). Mentored 150+ community members peer-to-peer. Improved 6 community tools. Built participatory feedback mechanisms.</div><div class="c-tags"><span class="c-t">Community Org</span><span class="c-t">Mentorship</span></div></div>
+  </div>
+</section>
+
+<!-- HACKATHONS -->
+<section class="sec" id="hackathons">
+  <div class="reveal"><p class="sec-label" data-t="s-hack">Hackathons</p><h2 class="sec-title" data-t="hack-t">4 years of <em>competing</em><br>to solve real problems.</h2></div>
+  <div class="hacks">
+    <div class="hack reveal"><div class="hack-b">🚀</div><div><div class="hack-t">NASA Space Apps Challenge 2024</div><div class="hack-s" data-t="h1s">Team Leader · International</div><span class="hack-r" data-t="h1r">🏆 Global Nominee — Top 13% of 9,996+ Projects · 162 Countries</span></div></div>
+    <div class="hack reveal" style="transition-delay:.07s"><div class="hack-b">🌙</div><div><div class="hack-t">NASA Lunar Recycle Challenge 2025</div><div class="hack-s" data-t="h2s">Team Member · International</div><span class="hack-r" data-t="h2r">✅ Qualified for Phase 2</span></div></div>
+    <div class="hack reveal" style="transition-delay:.14s"><div class="hack-b">🎓</div><div><div class="hack-t">Hackatocando 2025 — Education Innovation</div><div class="hack-s" data-t="h3s">Participant · Brazil</div><span class="hack-r" data-t="h3r">📍 Education Innovation Challenge</span></div></div>
+    <div class="hack reveal" style="transition-delay:.21s"><div class="hack-b">🌱</div><div><div class="hack-t">Hacktagro 2022 — Sustainability</div><div class="hack-s" data-t="h4s">Participant · Brazil</div><span class="hack-r" data-t="h4r">🏅 Semifinalist</span></div></div>
+    <div class="hack reveal" style="transition-delay:.28s"><div class="hack-b">💙</div><div><div class="hack-t">Mental Health Startup Competition 2021</div><div class="hack-s" data-t="h5s">Team Leader · Brazil</div><span class="hack-r" data-t="h5r">🏅 Semifinalist — First Hackathon</span></div></div>
+  </div>
+</section>
+
+<!-- HONORS -->
+<section class="sec">
+  <div class="reveal"><p class="sec-label" data-t="s-hon">Honors</p><h2 class="sec-title" data-t="hon-t">Recognition across <em>borders.</em></h2></div>
+  <div class="honors reveal">
+    <div class="hon"><span class="hon-ic">🌍</span><div class="hon-t"><strong data-t="ho1">Global Nominee — NASA Space Apps 2024</strong><span data-t="ho1d">Top 13% of 9,996+ projects worldwide · 162 countries</span></div></div>
+    <div class="hon"><span class="hon-ic">🦁</span><div class="hon-t"><strong data-t="ho2">LALA Fellow 2026</strong><span data-t="ho2d">Selected among 2,214+ applicants for empathy-driven leadership</span></div></div>
+    <div class="hon"><span class="hon-ic">💰</span><div class="hon-t"><strong data-t="ho3">2nd Place — BIV Startup Challenge 2024</strong><span data-t="ho3d">Best Investor · Tripled fund value · Top 1% of 200+ participants</span></div></div>
+    <div class="hon"><span class="hon-ic">🏐</span><div class="hon-t"><strong data-t="ho4">1st Place — School Volleyball Championship</strong><span data-t="ho4d">Team Leader · Medalist</span></div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="reveal"><p class="sec-label" data-t="s-sk">Skills</p><h2 class="sec-title" data-t="sk-t">Human systems.<br><em>Technical roots.</em></h2></div>
+  <div class="sg-grid">
+    <div class="sg reveal"><div class="sg-h" data-t="sk1h">Cognitive & Behavioral</div><div class="sk-tags"><span class="sk" data-t="s1a">Behavioral Analysis</span><span class="sk" data-t="s1b">Decision Architecture</span><span class="sk" data-t="s1c">Emotional Intelligence</span><span class="sk" data-t="s1d">Socioemotional Curriculum</span><span class="sk" data-t="s1e">Cognitive Tool Dev</span></div></div>
+    <div class="sg reveal" style="transition-delay:.07s"><div class="sg-h" data-t="sk2h">Research & Facilitation</div><div class="sk-tags"><span class="sk" data-t="s2a">Research Design</span><span class="sk" data-t="s2b">Workshop Facilitation</span><span class="sk" data-t="s2c">Peer Mentorship</span><span class="sk" data-t="s2d">Program Evaluation</span></div></div>
+    <div class="sg reveal" style="transition-delay:.14s"><div class="sg-h" data-t="sk3h">Leadership & Communication</div><div class="sk-tags"><span class="sk" data-t="s3a">Cross-Cultural Collab</span><span class="sk" data-t="s3b">MUN Diplomacy</span><span class="sk" data-t="s3c">Public Argumentation</span><span class="sk" data-t="s3d">Community Organizing</span></div></div>
+    <div class="sg reveal" style="transition-delay:.21s"><div class="sg-h" data-t="sk4h">Human Resources</div><div class="sk-tags"><span class="sk" data-t="s4a">Talent Acquisition</span><span class="sk" data-t="s4b">Behavioral Interviewing</span><span class="sk" data-t="s4c">HR Strategy</span><span class="sk" data-t="s4d">Org Alignment</span></div></div>
+    <div class="sg reveal" style="transition-delay:.28s"><div class="sg-h" data-t="sk5h">Technology & Digital</div><div class="sk-tags"><span class="sk">HTML/CSS</span><span class="sk">JavaScript</span><span class="sk">Git/GitHub</span><span class="sk" data-t="s5a">Network Config</span><span class="sk">Canva</span><span class="sk" data-t="s5b">AI Workflows</span></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <p class="sec-label" style="justify-content:center"><span data-t="s-con">Contact</span></p>
+  <h2 class="sec-title reveal" style="max-width:none" data-t="con-t">Let's build something<br><em>worth rallying around.</em></h2>
+  <p class="cloc reveal">📍 São Paulo, SP, Brasil</p>
+  <a href="mailto:karina.vale.uni@email.com" class="contact-email reveal">karina.vale.uni@email.com</a>
+  <div class="reveal" style="margin-top:24px"><a href="mailto:karina.vale.uni@email.com" class="bp" data-t="con-cta">Send a message</a></div>
+</section>
+
+<footer><p>© 2026 Karina Vale · <span data-t="ft">Designed with intention. Built for impact.</span></p></footer>
+
+<script>
+/* ──────────────────────────────────────────
+   TRANSLATIONS
+────────────────────────────────────────── */
+const T={
+  en:{
+    'nav-about':'About','nav-tl':'Timeline','nav-neural':'Neural','nav-proj':'Projects','nav-sk':'Skills','nav-con':'Contact',
+    'h-ey':'Builder · Researcher · Human First',
+    'h-sub':'I build what I didn\'t have access to growing up — systems that help people understand themselves before making life-defining decisions.',
+    'h-cta1':'Explore My Story','h-cta2':'Get in Touch','scroll':'scroll',
+    's-about':'About','about-t':'A single <em>mission.</em><br>Many expressions.',
+    'mission':'I build what I didn\'t have access to growing up: <strong>systems that help people understand themselves</strong> before making life-defining decisions. My experiences — spanning hackathons, behavioral research, HR, and socioemotional development — are not isolated, but part of a single trajectory: <strong>understanding how individuals navigate pressure, uncertainty, and complex systems.</strong> What connects all my work is a single mission — to democratize access to cognitive tools so that young people can make <strong>conscious, informed decisions</strong> and transform their trajectories.',
+    'st1':'+ Interviews','st2':'+ MUN Delegates','st3':'+ Network','st4':'+ Hackathons',
+    's-tl':'My Journey','tl-t':'A story told in <em>chapters.</em>',
+    'tl-done':'Done','tl-ongoing':'Ongoing','tl-building':'Building',
+    's-neural':'Neural Story','neural-t':'Every experience is a <em>synapse.</em>',
+    'n-hint':'Hover any node to see its neural connections and info. Click to lock it — then click another node to fire a synapse and discover how those experiences created a project.',
+    'g1n':'Debate & MUN','g2n':'Self-Knowledge','g3n':'Hackathons','g4n':'HR & Talent','g5n':'Community','g6n':'Technology','cn':'Synthesis','an':'Projects (Axons)',
+    's-corpo':'Synthesis · Corpo Celular',
+    'ct1':'Everything I lived taught me one simple, uncomfortable truth: <strong>no one fails for lack of talent.</strong> They fail for lack of a system that helps them understand themselves before deciding.',
+    'ct2':'Debate showed me how emotion hijacks reason. Self-knowledge gave me the map to navigate within myself. Hackathons taught me to <strong>build solutions when time is the enemy.</strong> HR gave me the lens to see potential where others see a résumé. And community revealed the urgency: there are intelligent, motivated, lonely people — waiting for a key that never comes.',
+    'ct3':'So I <strong>build systems.</strong> Systems that teach someone to read themselves first, to read the environment they live in, and then to act. Tools for those who never had access — not to a roadmap, not to a network, not to permission to dream.',
+    'ct4':'Whether in an international competition, a professional choice, an emotional crisis, or a classroom: my work is to <strong>restore agency.</strong> Because when a person learns to transform their own trajectory, they don\'t just change themselves. They plant the method that an entire generation will repeat.',
+    's-proj':'Key Projects','proj-t':'Building systems for <em>human clarity.</em>',
+    'p1t':'Founder · 2025–Present','p1d':'Free socioemotional initiative for underserved youth in peripheral São Paulo. 6-module program: emotional literacy, pattern recognition, regulation, and decision-making under pressure.',
+    'p2t':'Founder · 2026–Present','p2ttl':'EdTech Career Platform','p2d':'Innovative professional consciousness development platform — teaching people how they work, how different work environments operate, and how to make strategic career decisions aligned with who they actually are. 4-model proprietary framework. 5-stage journey.',
+    'p3t':'Founder · 2025–Present','p3d':'Cognitive performance research integrating emotional regulation and neuroscience into MUN debate training. 75+ delegates. 87% measured improvement under high-stress conditions.',
+    'p4t':'Co-Founder · 2025–Present','p4ttl':'Career Development Hub','p4d':'Free career hub within M60 (12,000+ members). Training 300+ in EQ and soft skills. Mock interview infrastructure. Connecting community to LALA, hackathons, and international programs.',
+    'p5t':'Founder · 2025–Present','p5ttl':'Living Libraries','p5d':'Intergenerational exchange pairing 150 seniors with 80 youth. 1,500+ handmade items donated. Transformed economic barriers into bidirectional learning model.',
+    'p6t':'Co-Founder · 2025–Present','p6d':'Co-founded NeuroHub within M60 (12,000 members). Mentored 150+ community members. Improved 6 community tools.',
+    's-hack':'Hackathons','hack-t':'4 years of <em>competing</em><br>to solve real problems.',
+    'h1s':'Team Leader · International','h1r':'🏆 Global Nominee — Top 13% of 9,996+ Projects · 162 Countries',
+    'h2s':'Team Member · International','h2r':'✅ Qualified for Phase 2',
+    'h3s':'Participant · Brazil','h3r':'📍 Education Innovation Challenge',
+    'h4s':'Participant · Brazil','h4r':'🏅 Semifinalist',
+    'h5s':'Team Leader · Brazil','h5r':'🏅 Semifinalist — First Hackathon',
+    's-hon':'Honors','hon-t':'Recognition across <em>borders.</em>',
+    'ho1':'Global Nominee — NASA Space Apps 2024','ho1d':'Top 13% of 9,996+ projects worldwide · 162 countries',
+    'ho2':'LALA Fellow 2026','ho2d':'Selected among 2,214+ applicants for empathy-driven leadership',
+    'ho3':'2nd Place — BIV Startup Challenge 2024','ho3d':'Best Investor · Tripled fund value · Top 1% of 200+ participants',
+    'ho4':'1st Place — School Volleyball Championship','ho4d':'Team Leader · Medalist',
+    's-sk':'Skills','sk-t':'Human systems.<br><em>Technical roots.</em>',
+    'sk1h':'Cognitive & Behavioral','s1a':'Behavioral Analysis','s1b':'Decision Architecture','s1c':'Emotional Intelligence','s1d':'Socioemotional Curriculum','s1e':'Cognitive Tool Dev',
+    'sk2h':'Research & Facilitation','s2a':'Research Design','s2b':'Workshop Facilitation','s2c':'Peer Mentorship','s2d':'Program Evaluation',
+    'sk3h':'Leadership & Communication','s3a':'Cross-Cultural Collab','s3b':'MUN Diplomacy','s3c':'Public Argumentation','s3d':'Community Organizing',
+    'sk4h':'Human Resources','s4a':'Talent Acquisition','s4b':'Behavioral Interviewing','s4c':'HR Strategy','s4d':'Org Alignment',
+    'sk5h':'Technology & Digital','s5a':'Network Config','s5b':'AI Workflows',
+    's-con':'Contact','con-t':'Let\'s build something<br><em>worth rallying around.</em>','con-cta':'Send a message',
+    'ft':'Designed with intention. Built for impact.',
+    'tt-feeds':'Feeds into:','tt-hint':'Click to lock · click another to connect','tt-ch':'⚡ SYNAPSE FIRED'
+  },
+  pt:{
+    'nav-about':'Sobre','nav-tl':'Trajetória','nav-neural':'Neural','nav-proj':'Projetos','nav-sk':'Habilidades','nav-con':'Contato',
+    'h-ey':'Criadora · Pesquisadora · Humanidade Primeiro',
+    'h-sub':'Construo o que não tive acesso quando crescia — sistemas que ajudam as pessoas a se entenderem antes de tomar decisões que moldam suas vidas.',
+    'h-cta1':'Explorar Minha História','h-cta2':'Entre em Contato','scroll':'rolar',
+    's-about':'Sobre','about-t':'Uma única <em>missão.</em><br>Muitas expressões.',
+    'mission':'Construo o que não tive acesso quando crescia: <strong>sistemas que ajudam as pessoas a se entenderem</strong> antes de tomar decisões que moldam suas vidas. Minhas experiências — abrangendo hackathons, pesquisa comportamental, RH e desenvolvimento socioemocional — não são isoladas, mas parte de uma trajetória única: <strong>entender como os indivíduos navegam pressão, incerteza e sistemas complexos.</strong> O que conecta todo o meu trabalho é uma única missão — democratizar o acesso a ferramentas cognitivas para que jovens possam tomar <strong>decisões conscientes e informadas</strong> e transformar suas trajetórias.',
+    'st1':'+ Entrevistas','st2':'+ Delegados MUN','st3':'+ Rede','st4':'+ Hackathons',
+    's-tl':'Minha Trajetória','tl-t':'Uma história contada em <em>capítulos.</em>',
+    'tl-done':'Concluído','tl-ongoing':'Em andamento','tl-building':'Construindo',
+    's-neural':'História Neural','neural-t':'Cada experiência é uma <em>sinapse.</em>',
+    'n-hint':'Passe o mouse sobre qualquer nó para ver suas conexões e informações. Clique para fixar — depois clique em outro nó para disparar uma sinapse e descobrir como essas experiências criaram um projeto.',
+    'g1n':'Debate & MUN','g2n':'Autoconhecimento','g3n':'Hackathons','g4n':'RH & Talentos','g5n':'Comunidade','g6n':'Tecnologia','cn':'Síntese','an':'Projetos (Axônios)',
+    's-corpo':'Síntese · Corpo Celular',
+    'ct1':'Tudo o que vivi me ensinou uma verdade simples e incômoda: <strong>ninguém falha por falta de talento</strong>. Falham por falta de um sistema que as ajude a se entender antes de decidir.',
+    'ct2':'O debate me mostrou como a emoção sequestra a razão. O autoconhecimento me deu o mapa para navegar dentro de mim. Os hackathons me ensinaram a <strong>construir soluções quando o tempo é inimigo</strong>. O RH me entregou a lente para enxergar potencial onde outros veem currículo. E a comunidade me revelou a urgência: há pessoas inteligentes, motivadas e sozinhas — esperando apenas uma chave que nunca chega.',
+    'ct3':'Por isso, <strong>construo sistemas</strong>. Sistemas que ensinam alguém a se ler primeiro, a ler o ambiente onde vive, e então a agir. Ferramentas para quem nunca teve acesso — nem a um roteiro, nem a uma rede, nem a permissão para sonhar.',
+    'ct4':'Seja numa competição internacional, numa escolha profissional, numa crise emocional ou numa sala de aula: meu trabalho é <strong>devolver agência</strong>. Porque quando uma pessoa aprende a transformar sua própria trajetória, ela não muda só a si mesma. Ela planta o método que uma geração inteira vai repetir.',
+    's-proj':'Projetos','proj-t':'Construindo sistemas para <em>clareza humana.</em>',
+    'p1t':'Fundadora · 2025–Presente','p1d':'Iniciativa socioemocional gratuita para jovens em São Paulo periférica. Programa de 6 módulos: literacia emocional, reconhecimento de padrões, regulação e tomada de decisão sob pressão.',
+    'p2t':'Fundadora · 2026–Presente','p2ttl':'Plataforma EdTech de Carreira','p2d':'Plataforma inovadora de desenvolvimento de consciência profissional — ensinando pessoas a entenderem como funcionam e como tomar decisões de carreira estratégicas. Framework proprietário de 4 modelos. Jornada de 5 etapas.',
+    'p3t':'Fundadora · 2025–Presente','p3d':'Pesquisa de performance cognitiva integrando regulação emocional e neurociência no debate MUN. 75+ delegados. 87% de melhora mensurável sob alta pressão.',
+    'p4t':'Co-Fundadora · 2025–Presente','p4ttl':'Hub de Desenvolvimento de Carreira','p4d':'Hub gratuito no M60 (12.000+ membros). Treinando 300+ em inteligência emocional. Infraestrutura de entrevistas simuladas. Conectando à LALA, hackathons e programas internacionais.',
+    'p5t':'Fundadora · 2025–Presente','p5ttl':'Bibliotecas Vivas','p5d':'Programa intergeracional pareando 150 idosos com 80 jovens. 1.500+ itens artesanais doados. Transformou barreiras econômicas em modelo de aprendizado bidirecional.',
+    'p6t':'Co-Fundadora · 2025–Presente','p6d':'Co-fundou o NeuroHub no M60 (12.000 membros). Mentorou 150+ membros. Melhorou 6 ferramentas da comunidade.',
+    's-hack':'Hackathons','hack-t':'4 anos <em>competindo</em><br>para resolver problemas reais.',
+    'h1s':'Líder · Internacional','h1r':'🏆 Global Nominee — Top 13% de 9.996+ Projetos · 162 Países',
+    'h2s':'Membro · Internacional','h2r':'✅ Classificada para Fase 2',
+    'h3s':'Participante · Brasil','h3r':'📍 Desafio de Inovação em Educação',
+    'h4s':'Participante · Brasil','h4r':'🏅 Semifinalista',
+    'h5s':'Líder · Brasil','h5r':'🏅 Semifinalista — Primeiro Hackathon',
+    's-hon':'Honrarias','hon-t':'Reconhecimento além das <em>fronteiras.</em>',
+    'ho1':'Global Nominee — NASA Space Apps 2024','ho1d':'Top 13% de 9.996+ projetos mundialmente · 162 países',
+    'ho2':'Bolsista LALA 2026','ho2d':'Selecionada entre 2.214+ candidatos por liderança com empatia',
+    'ho3':'2º Lugar — BIV Startup Challenge 2024','ho3d':'Melhor Investidora · Triplicou o fundo · Top 1% de 200+ participantes',
+    'ho4':'1º Lugar — Campeonato de Vôlei Escolar','ho4d':'Líder · Medalhista',
+    's-sk':'Habilidades','sk-t':'Sistemas humanos.<br><em>Raízes técnicas.</em>',
+    'sk1h':'Cognitivo & Comportamental','s1a':'Análise Comportamental','s1b':'Arquitetura de Decisão','s1c':'Inteligência Emocional','s1d':'Currículo Socioemocional','s1e':'Dev de Ferramentas Cognitivas',
+    'sk2h':'Pesquisa & Facilitação','s2a':'Design de Pesquisa','s2b':'Facilitação de Workshops','s2c':'Mentoria de Pares','s2d':'Avaliação de Programas',
+    'sk3h':'Liderança & Comunicação','s3a':'Colaboração Multicultural','s3b':'Diplomacia MUN','s3c':'Argumentação Pública','s3d':'Organização Comunitária',
+    'sk4h':'Recursos Humanos','s4a':'Aquisição de Talentos','s4b':'Entrevistas Comportamentais','s4c':'Estratégia de RH','s4d':'Alinhamento Organizacional',
+    'sk5h':'Tecnologia & Digital','s5a':'Config. de Redes','s5b':'Fluxos com IA',
+    's-con':'Contato','con-t':'Vamos construir algo<br><em>que vale a pena defender.</em>','con-cta':'Enviar mensagem',
+    'ft':'Criado com intenção. Construído para impacto.',
+    'tt-feeds':'Alimenta:','tt-hint':'Clique para fixar · clique em outro para conectar','tt-ch':'⚡ SINAPSE DISPARADA'
+  }
+};
+let lang='en';
+function setL(l){
+  lang=l;
+  document.getElementById('bn-en').classList.toggle('on',l==='en');
+  document.getElementById('bn-pt').classList.toggle('on',l==='pt');
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const k=el.getAttribute('data-t');
+    if(T[l][k]!==undefined) el.innerHTML=T[l][k];
+  });
+  buildTimeline();
+  renderMobile();
+}
+
+/* ──────────────────────────────────────────
+   TIMELINE DATA
+────────────────────────────────────────── */
+const TL_DATA=[
+  {yr:'2021–2022',entries:[
+    {icon:'🎓',tl_c:'var(--g6)',status:'done',
+     title:{en:'SENAC São Paulo — High School + Technical IT Certificate',pt:'SENAC São Paulo — Ensino Médio + Certificado Técnico em TI'},
+     role:{en:'Class President · Student Council President',pt:'Presidente de Turma · Grêmio Estudantil'},
+     desc:{en:'Rebuilt in-person learning culture as founding member of first post-pandemic cohort. Earned 4 IT certifications. Negotiated with school leadership to co-found Theatre Club and advocate hackathon participation.',pt:'Reconstruiu a cultura presencial como membro fundadora da primeira turma pós-pandemia. Conquistou 4 certificações técnicas. Negociou com a direção para co-fundar o Clube de Teatro e defender participação em hackathons.'},
+     tags:['Technology','Leadership']},
+    {icon:'🎭',tl_c:'var(--g2)',status:'done',
+     title:{en:'Theatre Club — Co-founder · SENAC',pt:'Clube de Teatro — Co-fundadora · SENAC'},
+     role:{en:'Co-founded school\'s first extracurricular club',pt:'Co-fundou o primeiro clube extracurricular da escola'},
+     desc:{en:'Engaged new students, produced 2 major annual performances. Improved members\' self-expression and communication skills. Created a safe space for emotional expression.',pt:'Engajou novos alunos, produziu 2 grandes apresentações anuais. Melhorou autoexpressão e comunicação dos membros. Criou espaço seguro para expressão emocional.'},
+     tags:['Self-Knowledge','Community']},
+    {icon:'🕯️',tl_c:'var(--g2)',status:'ongoing',
+     title:{en:'Spiritist Center — Volunteer & Self-Knowledge School',pt:'Centro Espírita — Voluntária & Escola de Autoconhecimento'},
+     role:{en:'Weekly Practitioner · 2021 – Present',pt:'Praticante Semanal · 2021 – Presente'},
+     desc:{en:'200+ sessions of structured self-reflection integrating science, philosophy, and spirituality. Organized 20+ fundraising events (8,000+ attendees) and biweekly food drives (700+ meal kits/month). Foundation of SelfScope\'s methodology.',pt:'200+ sessões de autorreflexão estruturada. Organizou 20+ eventos de arrecadação (8.000+ pessoas) e distribuição bimensal de quentinhas (700+ kits/mês). Base da metodologia do SelfScope.'},
+     tags:['Self-Knowledge','Community']},
+    {icon:'📚',tl_c:'var(--g1)',status:'ongoing',
+     title:{en:'Book Club — Spiritist Center',pt:'Clube do Livro — Centro Espírita'},
+     role:{en:'Active Member · 2021 – Present',pt:'Membro Ativo · 2021 – Presente'},
+     desc:{en:'5 years of weekly philosophical and psychological debate. Developed sustained intellectual engagement and cross-disciplinary synthesis.',pt:'5 anos de debate filosófico e psicológico semanal. Desenvolveu engajamento intelectual contínuo e síntese transdisciplinar.'},
+     tags:['Debate','Self-Knowledge']},
+    {icon:'🗣️',tl_c:'var(--g1)',status:'done',
+     title:{en:'Weekly Classroom Debate Initiative — SENAC',pt:'Iniciativa de Debate em Sala — SENAC'},
+     role:{en:'Student Initiator',pt:'Iniciadora Estudantil'},
+     desc:{en:'Proposed and led weekly in-class debates, increasing engagement with complex content. Continued practice through MUN and online communities.',pt:'Propôs e liderou debates semanais em sala, aumentando o engajamento. Continuou a prática através de MUN e comunidades online.'},
+     tags:['Debate']},
+    {icon:'💙',tl_c:'var(--g3)',status:'done',
+     title:{en:'Mental Health Startup Competition',pt:'Competição de Startup de Saúde Mental'},
+     role:{en:'Team Leader · Semifinalist',pt:'Líder · Semifinalista'},
+     desc:{en:'Self-taught programming fundamentals. Led multidisciplinary team to design digital emotional support platform for COVID-19 psychological impact. Advanced to semifinals.',pt:'Aprendeu programação de forma autodidata. Liderou equipe no design de plataforma de apoio emocional digital. Semifinalista.'},
+     tags:['Hackathon','Technology']}
+  ]},
+  {yr:'2022',entries:[
+    {icon:'🌱',tl_c:'var(--g3)',status:'done',
+     title:{en:'Hacktagro — Sustainability Hackathon',pt:'Hacktagro — Hackathon de Sustentabilidade'},
+     role:{en:'Semifinalist',pt:'Semifinalista'},
+     desc:{en:'Developed ecological solutions in multidisciplinary team. Strengthened systems thinking and collaborative problem-solving.',pt:'Desenvolveu soluções ecológicas em equipe multidisciplinar. Fortaleceu pensamento sistêmico e resolução colaborativa.'},
+     tags:['Hackathon']},
+    {icon:'🏐',tl_c:'var(--accent)',status:'done',
+     title:{en:'School Volleyball Championship',pt:'Campeonato de Vôlei Escolar'},
+     role:{en:'Team Leader · 1st Place Medalist',pt:'Líder · Medalha de Ouro'},
+     desc:{en:'Captained school team to championship victory. Demonstrated leadership under pressure and team coordination.',pt:'Capitaneou a equipe ao título. Demonstrou liderança sob pressão e coordenação de equipe.'},
+     tags:['Leadership']}
+  ]},
+  {yr:'2023–2024',entries:[
+    {icon:'💻',tl_c:'var(--g6)',status:'done',
+     title:{en:'Self-Directed Technical Certifications',pt:'Certificações Técnicas Autodirigidas'},
+     role:{en:'HTML/CSS · JavaScript · Git/GitHub · Project Management · AI · Business Communication',pt:'HTML/CSS · JavaScript · Git/GitHub · Gestão de Projetos · IA · Comunicação'},
+     desc:{en:'Completed multiple certifications (Alura, Bradesco, Fundação Bradesco) to build foundational tech and productivity skills.',pt:'Diversas certificações para construir competências técnicas e de produtividade.'},
+     tags:['Technology']},
+    {icon:'🏢',tl_c:'var(--g4)',status:'done',
+     title:{en:'Concentrix — HR & Talent Acquisition',pt:'Concentrix — RH & Aquisição de Talentos'},
+     role:{en:'HR Professional · Multinational · CLT Contract',pt:'Profissional de RH · Multinacional · CLT'},
+     desc:{en:'Conducted 480+ behavioral interviews. Built proprietary talent network. Developed top-3 recognized project in first year. Integrated HR strategy into high-volume practice.',pt:'Conduziu 480+ entrevistas comportamentais. Construiu rede de talentos proprietária. Desenvolveu projeto top-3 em Aquisição de Talentos no primeiro ano.'},
+     tags:['HR']},
+    {icon:'💰',tl_c:'var(--g3)',status:'done',
+     title:{en:'BIV Startup Challenge',pt:'BIV Startup Challenge'},
+     role:{en:'2nd Place Best Investor',pt:'2º Lugar · Melhor Investidora'},
+     desc:{en:'Tripled fund value; ranked top 1% of 200+ participants. Demonstrated strategic investment and financial acumen.',pt:'Triplicou o valor do fundo; top 1% de 200+ participantes. Demonstrou pensamento estratégico de investimento.'},
+     tags:['Strategy']},
+    {icon:'🌍',tl_c:'var(--g4)',status:'done',
+     title:{en:'Youth For Nations — HR Director',pt:'Youth For Nations — Diretora de RH'},
+     role:{en:'Team Lead · Remote · 2024–2025',pt:'Líder · Remoto · 2024–2025'},
+     desc:{en:'Led HR team of 10. Recruited 50+ volunteers. Coordinated events for 250+ students. Disseminated opportunities (LALA Fellowship, hackathons) to underserved communities.',pt:'Liderou equipe de RH de 10 pessoas. Recrutou 50+ voluntários. Coordenou eventos para 250+ estudantes. Disseminou oportunidades como a Bolsa LALA.'},
+     tags:['HR','Community']}
+  ]},
+  {yr:'2025',entries:[
+    {icon:'🌙',tl_c:'var(--g3)',status:'done',
+     title:{en:'NASA Lunar Recycle Challenge',pt:'NASA Lunar Recycle Challenge'},
+     role:{en:'Team Member · Qualified for Phase 2',pt:'Membro · Classificada para Fase 2'},
+     desc:{en:'Collaborated with international multidisciplinary team on waste reuse proposal for lunar environments. Validated solution feasibility in rigorous global competition.',pt:'Colaborou com equipe internacional em proposta de reuso de resíduos em ambientes lunares. Validou viabilidade em competição global rigorosa.'},
+     tags:['Hackathon','International']},
+    {icon:'🎓',tl_c:'var(--g3)',status:'done',
+     title:{en:'Hackatocando — Education Innovation Hackathon',pt:'Hackatocando — Hackathon de Inovação em Educação'},
+     role:{en:'Participant · Brazil',pt:'Participante · Brasil'},
+     desc:{en:'Developed adaptive learning ecosystem to combat school dropout. Applied human-centered design: user journey mapping, system architecture, solution prototyping.',pt:'Desenvolveu ecossistema adaptativo de aprendizado contra evasão escolar. Aplicou design centrado no humano.'},
+     tags:['Hackathon']},
+    {icon:'🚀',tl_c:'var(--g3)',status:'done',
+     title:{en:'NASA Space Apps Challenge',pt:'NASA Space Apps Challenge'},
+     role:{en:'Team Leader · Global Nominee · Top 13% of 9,996+ projects across 162 countries',pt:'Líder · Global Nominee · Top 13% de 9.996+ projetos em 162 países'},
+     desc:{en:'Transformed complex meteorological data into actionable community insights. Demonstrated how data accessibility bridges technical complexity and real-world need.',pt:'Transformou dados meteorológicos complexos em insights acionáveis para comunidades.'},
+     tags:['Hackathon','🏆 Top 13% Global']},
+    {icon:'🌐',tl_c:'var(--g1)',status:'done',
+     title:{en:'SPMUN — Model United Nations',pt:'SPMUN — Modelo de Nações Unidas'},
+     role:{en:'Delegate · Disarmament & International Security Committee',pt:'Delegada · Comitê de Desarmamento e Segurança Internacional'},
+     desc:{en:'500 international delegates, 30+ hours of debate. Authored position document for Colombia. Strengthened cross-cultural diplomacy and consensus-building under pressure.',pt:'500 delegados internacionais, 30+ horas de debate. Autora de documento de posição representando a Colômbia.'},
+     tags:['Debate & MUN']},
+    {icon:'🎤',tl_c:'var(--g1)',status:'done',
+     title:{en:'M60 Debate Tournament & Press Corps',pt:'Debate M60 & Press Corps'},
+     role:{en:'Dual Competitor & Communications Officer',pt:'Competidora Dupla & Oficial de Comunicação'},
+     desc:{en:'Competed in two roles simultaneously due to absent teammate. Wrote 7 press documents + behavioral essay on persuasion dynamics. Seeded research question for NeuroDiplomacy.',pt:'Competiu em dois papéis simultâneos. Escreveu 7 documentos de imprensa + ensaio comportamental. Gerou a pergunta de pesquisa da NeuroDiplomacy.'},
+     tags:['Debate']},
+    {icon:'🧬',tl_c:'var(--g1)',status:'ongoing',
+     title:{en:'NeuroDiplomacy — Research Study',pt:'NeuroDiplomacy — Estudo de Pesquisa'},
+     role:{en:'Founder & Lead Researcher',pt:'Fundadora & Pesquisadora Principal'},
+     desc:{en:'Recruited 75+ MUN delegates. Designed control/placebo/experimental study. Validated emotional regulation interventions with 87% measured improvement under pressure.',pt:'Recrutou 75+ delegados de MUN. Estruturou estudo com grupos controle/placebo/experimental. 87% de melhora mensurável sob pressão.'},
+     tags:['Research','87% Improvement']},
+    {icon:'🧠',tl_c:'var(--g2)',status:'ongoing',
+     title:{en:'SelfScope — Founder',pt:'SelfScope — Fundadora'},
+     role:{en:'Curriculum Designer · São Paulo',pt:'Designer de Currículo · São Paulo'},
+     desc:{en:'Free socioemotional initiative for underserved peripheral youth. Guided journaling frameworks and cognitive tools grounded in behavioral psychology + LALA curriculum.',pt:'Iniciativa socioemocional gratuita para jovens periféricos. Frameworks de journaling guiado e ferramentas cognitivas baseadas em psicologia comportamental + currículo LALA.'},
+     tags:['Self-Knowledge','Free Access']},
+    {icon:'📖',tl_c:'var(--g5)',status:'ongoing',
+     title:{en:'Living Libraries — Intergenerational Program',pt:'Bibliotecas Vivas — Programa Intergeracional'},
+     role:{en:'Founder · São Paulo',pt:'Fundadora · São Paulo'},
+     desc:{en:'Paired 150 seniors with 80 youth in manual arts circles. 1,500+ handmade items donated. Transformed economic barrier into bidirectional learning model by including youth.',pt:'Pareou 150 idosos com 80 jovens em oficinas manuais. 1.500+ itens doados. Transformou barreiras econômicas em modelo de aprendizado bidirecional.'},
+     tags:['Community','Social Impact']},
+    {icon:'💼',tl_c:'var(--g4)',status:'ongoing',
+     title:{en:'Career Development Hub — M60 Community',pt:'Hub de Desenvolvimento de Carreira — M60'},
+     role:{en:'Co-Founder & Curriculum Designer',pt:'Co-Fundadora & Designer de Currículo'},
+     desc:{en:'Free career hub within 12,000-member online community. Curriculum to train 300+ members on emotional intelligence and mock interviews. Connected members to LALA, hackathons, and international programs.',pt:'Hub gratuito na comunidade online de 12.000+ membros. Currículo para treinar 300+ membros. Conectou à LALA, hackathons e programas internacionais.'},
+     tags:['HR','Community']},
+    {icon:'🌐',tl_c:'var(--g5)',status:'ongoing',
+     title:{en:'NeuroHub — M60 Community',pt:'NeuroHub — Comunidade M60'},
+     role:{en:'Moderator & Co-Founder',pt:'Moderadora & Co-Fundadora'},
+     desc:{en:'Hub hosting NeuroDiplomacy research and HR initiative. Mentored 150+ members peer-to-peer. Improved 6 community tools. Built participatory feedback mechanisms.',pt:'Hub que abriga a pesquisa NeuroDiplomacy e a iniciativa de RH. Mentorou 150+ membros. Melhorou 6 ferramentas da comunidade.'},
+     tags:['Community','Mentorship']}
+  ]},
+  {yr:'2026',entries:[
+    {icon:'🦁',tl_c:'var(--g2)',status:'done',
+     title:{en:'LALA Fellow — Latin American Leadership Academy',pt:'Bolsista LALA — Academia de Liderança Latino-Americana'},
+     role:{en:'Selected among 2,214+ applicants',pt:'Selecionada entre 2.214+ candidatos'},
+     desc:{en:'Completed intensive Leadership Camp (Jan 2026). Selected for empathy-driven leadership potential. Integrated into regional network of 3,000+ changemakers.',pt:'Concluiu o Leadership Camp intensivo (jan. 2026). Selecionada por potencial de liderança com empatia. Integrada à rede de 3.000+ agentes de mudança.'},
+     tags:['Self-Knowledge','Leadership']},
+    {icon:'📋',tl_c:'var(--g4)',status:'done',
+     title:{en:'HR Management Specialization — Coursera',pt:'Especialização em RH — Coursera'},
+     role:{en:'4-course specialization',pt:'Especialização em 4 cursos'},
+     desc:{en:'HR Strategy, Talent Management, Diversity & Inclusion, Organizational Leadership. Integrates directly into Career Development Hub and EdTech.',pt:'Estratégia de RH, Gestão de Talentos, Diversidade & Inclusão, Liderança Organizacional. Integra ao Hub de Carreira e EdTech.'},
+     tags:['HR']},
+    {icon:'🚀',tl_c:'var(--accent)',status:'building',
+     title:{en:'EdTech Platform — Founder',pt:'Plataforma EdTech — Fundadora'},
+     role:{en:'In Development · 2026 – Present',pt:'Em Desenvolvimento · 2026 – Presente'},
+     desc:{en:'An innovative professional consciousness development platform — teaching people how they work, how different work environments operate, and how to make strategic career decisions aligned with who they actually are. Connects self-awareness, organizational literacy, and market positioning. Transforms potential into concrete opportunity.',pt:'Uma plataforma inovadora de desenvolvimento de consciência profissional que ensina pessoas a entenderem como funcionam, como os diferentes ambientes de trabalho operam e como tomar decisões de carreira de forma estratégica e alinhada — algo que o sistema tradicional não ensina. Ao conectar autoconhecimento, consciência organizacional e posicionamento no mercado, ela resolve um dos maiores problemas atuais: pessoas talentosas que não sabem onde se encaixam nem como comunicar seu valor. É um sistema que transforma potencial em oportunidade concreta.'},
+     tags:['EdTech','HR','Technology','Systems Thinking']}
+  ]}
+];
+
+function buildTimeline(){
+  const root=document.getElementById('tl-root');
+  root.innerHTML='';
+  TL_DATA.forEach(yr=>{
+    const grp=document.createElement('div');grp.className='tl-group reveal';
+    const lbl=document.createElement('div');lbl.className='tl-year-lbl';lbl.textContent=yr.yr;grp.appendChild(lbl);
+    yr.entries.forEach((e,i)=>{
+      const card=document.createElement('div');
+      card.className='tl-card';
+      card.style.setProperty('--tl-c',e.tl_c);
+      if(i>0) card.style.transitionDelay=(i*.06)+'s';
+      const status=e.status==='ongoing'?`<span class="badge status-ongoing" data-t="tl-ongoing">${T[lang]['tl-ongoing']}</span>`:
+        e.status==='building'?`<span class="badge status-building" data-t="tl-building">${T[lang]['tl-building']}</span>`:
+        `<span class="badge status-done" data-t="tl-done">${T[lang]['tl-done']}</span>`;
+      const badgeHtml=e.tags.map(t=>`<span class="badge" style="color:${e.tl_c};border-color:${e.tl_c}44">${t}</span>`).join('');
+      card.innerHTML=`<div class="tl-head"><span class="tl-icon">${e.icon}</span><div class="tl-info"><div class="tl-title">${e.title[lang]}</div><div class="tl-role">${e.role[lang]}</div></div>${status}</div><div class="tl-desc">${e.desc[lang]}</div><div class="tl-badges">${badgeHtml}</div>`;
+      grp.appendChild(card);
+    });
+    root.appendChild(grp);
+  });
+  // Re-observe
+  document.querySelectorAll('#tl-root .reveal').forEach(el=>revObs.observe(el));
+}
+
+/* ──────────────────────────────────────────
+   NEURAL DATA
+────────────────────────────────────────── */
+const GRP={
+  1:{name:{en:'Debate & MUN',pt:'Debate & MUN'},color:'#a78bfa',axons:['a1']},
+  2:{name:{en:'Self-Knowledge',pt:'Autoconhecimento'},color:'#34d399',axons:['a2']},
+  3:{name:{en:'Hackathons',pt:'Hackathons'},color:'#fb923c',axons:['a3']},
+  4:{name:{en:'HR & Talent',pt:'RH & Talentos'},color:'#60a5fa',axons:['a4','a5']},
+  5:{name:{en:'Community',pt:'Comunidade'},color:'#f472b6',axons:['a4','a6','a7']},
+  6:{name:{en:'Technology',pt:'Tecnologia'},color:'#22d3ee',axons:['a2','a4']}
+};
+
+// x,y = % of canvas width/height
+const EXP=[
+  {id:'e_spmun',g:1,x:7,y:4,year:'2025',label:{en:'SPMUN',pt:'SPMUN'},role:{en:'Delegate · MUN',pt:'Delegada · MUN'},desc:{en:'500 international delegates, 30+ hours of debate. Authored position doc for Colombia. Cross-cultural diplomacy.',pt:'500 delegados internacionais, 30+ horas de debate. Autora de documento de posição para a Colômbia.'}},
+  {id:'e_m60d',g:1,x:7,y:12,year:'2025',label:{en:'M60 Debate',pt:'M60 Debate'},role:{en:'Dual Competitor',pt:'Competidora Dupla'},desc:{en:'Competed in two roles simultaneously. Seeded NeuroDiplomacy research question.',pt:'Competiu em dois papéis simultâneos. Gerou a pergunta de pesquisa da NeuroDiplomacy.'}},
+  {id:'e_m60p',g:1,x:7,y:20,year:'2025',label:{en:'M60 Press',pt:'M60 Press'},role:{en:'Communications Officer',pt:'Oficial de Comunicação'},desc:{en:'Wrote 7 press documents + behavioral essay on persuasion dynamics across 5 sessions.',pt:'Escreveu 7 documentos de imprensa + ensaio comportamental sobre dinâmicas de persuasão.'}},
+  {id:'e_book',g:1,x:7,y:28,year:'2021–',label:{en:'Book Club',pt:'Clube do Livro'},role:{en:'Active Member (5 years)',pt:'Membro Ativo (5 anos)'},desc:{en:'5 years of weekly philosophical and psychological debate. Cross-disciplinary synthesis.',pt:'5 anos de debate filosófico e psicológico semanal. Síntese transdisciplinar.'}},
+  {id:'e_cldeb',g:1,x:7,y:36,year:'2021–22',label:{en:'Classroom Debate',pt:'Debate em Sala'},role:{en:'Student Initiator · SENAC',pt:'Iniciadora · SENAC'},desc:{en:'Proposed and led weekly in-class debates at SENAC. Foundation of all future debate work.',pt:'Propôs e liderou debates semanais em sala. Base de todo trabalho de debate futuro.'}},
+
+  {id:'e_spirit',g:2,x:20,y:4,year:'2021–',label:{en:'Spiritist Center',pt:'Centro Espírita'},role:{en:'Weekly Practitioner',pt:'Praticante Semanal'},desc:{en:'200+ sessions of structured self-reflection. Foundation of SelfScope methodology.',pt:'200+ sessões de autorreflexão estruturada. Base da metodologia do SelfScope.'}},
+  {id:'e_lala',g:2,x:20,y:13,year:'2026',label:{en:'LALA Fellow',pt:'Bolsista LALA'},role:{en:'Selected among 2,214+',pt:'Selecionada entre 2.214+'},desc:{en:'Intensive Leadership Camp. Selected for empathy-driven leadership potential. 3,000+ changemakers network.',pt:'Leadership Camp intensivo. Selecionada por liderança com empatia. Rede de 3.000+ agentes de mudança.'}},
+  {id:'e_lala_s',g:2,x:20,y:22,year:'2026–',label:{en:'LALA Socioemotional',pt:'LALA Socioemocional'},role:{en:'Program Participant',pt:'Participante do Programa'},desc:{en:'Deepening frameworks in emotional regulation, self-awareness, and curriculum design. Directly feeds SelfScope.',pt:'Aprofundando frameworks em regulação emocional. Alimenta diretamente o SelfScope.'}},
+  {id:'e_mhsc',g:2,x:20,y:31,year:'2021',label:{en:'MH Startup Comp',pt:'Startup Saúde Mental'},role:{en:'Team Leader · Semifinalist',pt:'Líder · Semifinalista'},desc:{en:'Self-taught programming. Digital emotional support platform. First integrated experience with human behavior + technology.',pt:'Aprendeu programação de forma autodidata. Plataforma digital de apoio emocional. Primeira integração tecnologia + comportamento humano.'}},
+
+  {id:'e_nasa1',g:3,x:7,y:50,year:'2024',label:{en:'NASA Space Apps',pt:'NASA Space Apps'},role:{en:'Team Leader · Top 13%',pt:'Líder · Top 13%'},desc:{en:'Top 13% of 9,996+ projects globally across 162 countries. Meteorological data → community insights.',pt:'Top 13% de 9.996+ projetos globalmente em 162 países. Dados meteorológicos → insights para comunidades.'}},
+  {id:'e_nasa2',g:3,x:7,y:59,year:'2025',label:{en:'NASA Lunar',pt:'NASA Lunar'},role:{en:'Team Member · Phase 2',pt:'Membro · Fase 2'},desc:{en:'Qualified for Phase 2. International team. Waste reuse proposal for lunar environments.',pt:'Classificada para a Fase 2. Equipe internacional. Proposta de reuso de resíduos em ambientes lunares.'}},
+  {id:'e_hackato',g:3,x:7,y:68,year:'2025',label:{en:'Hackatocando',pt:'Hackatocando'},role:{en:'Participant · Brazil',pt:'Participante · Brasil'},desc:{en:'Adaptive learning ecosystem to combat school dropout. Human-centered design methodology.',pt:'Ecossistema adaptativo de aprendizado para combater evasão escolar. Design centrado no humano.'}},
+  {id:'e_hacktagro',g:3,x:7,y:77,year:'2022',label:{en:'Hacktagro',pt:'Hacktagro'},role:{en:'Semifinalist',pt:'Semifinalista'},desc:{en:'Ecological solutions for sustainability challenges. Systems thinking + collaborative problem-solving.',pt:'Soluções ecológicas para desafios de sustentabilidade. Pensamento sistêmico e resolução colaborativa.'}},
+
+  {id:'e_concentrix',g:4,x:20,y:50,year:'2024',label:{en:'Concentrix',pt:'Concentrix'},role:{en:'HR Professional · CLT',pt:'Profissional de RH · CLT'},desc:{en:'480+ behavioral interviews. Built proprietary talent network. Top-3 project in Talent Acquisition in first year.',pt:'480+ entrevistas comportamentais. Construiu rede de talentos proprietária. Projeto top-3 em Aquisição de Talentos.'}},
+  {id:'e_yfn',g:4,x:20,y:60,year:'2024–25',label:{en:'Youth For Nations',pt:'Youth For Nations'},role:{en:'HR Director',pt:'Diretora de RH'},desc:{en:'Led HR team of 10. Recruited 50+ volunteers. Coordinated events for 250+ students.',pt:'Liderou equipe de RH de 10 pessoas. Recrutou 50+ voluntários. Coordenou eventos para 250+ estudantes.'}},
+  {id:'e_rh_spec',g:4,x:20,y:70,year:'2026',label:{en:'RH Specialization',pt:'Especialização RH'},role:{en:'4-course · Coursera',pt:'4 cursos · Coursera'},desc:{en:'HR Strategy, Talent Management, Diversity & Inclusion, Organizational Leadership.',pt:'Estratégia de RH, Gestão de Talentos, Diversidade & Inclusão, Liderança Organizacional.'}},
+
+  {id:'e_neurohub',g:5,x:34,y:10,year:'2025–',label:{en:'NeuroHub',pt:'NeuroHub'},role:{en:'Co-Founder · M60',pt:'Co-Fundadora · M60'},desc:{en:'Hub inside M60 (12k members). Hosts NeuroDiplomacy + HR initiative. Mentored 150+ members.',pt:'Hub no M60 (12k membros). Abriga NeuroDiplomacy + iniciativa de RH. Mentorou 150+ membros.'}},
+  {id:'e_living',g:5,x:34,y:23,year:'2025–',label:{en:'Living Libraries',pt:'Bibliotecas Vivas'},role:{en:'Founder · São Paulo',pt:'Fundadora · São Paulo'},desc:{en:'150 seniors + 80 youth. 1,500+ handmade items donated. Bidirectional learning model.',pt:'150 idosos + 80 jovens. 1.500+ itens doados. Modelo de aprendizado bidirecional.'}},
+  {id:'e_spirit_c',g:5,x:34,y:36,year:'2021–',label:{en:'Spiritist Comm.',pt:'Centro Espírita Comm.'},role:{en:'Community Organizer',pt:'Organizadora Comunitária'},desc:{en:'20+ fundraising events. 8,000+ attendees. Biweekly food drives distributing 700+ meal kits/month.',pt:'20+ eventos de arrecadação. 8.000+ pessoas. Distribuição bimensal de 700+ kits de refeições/mês.'}},
+  {id:'e_yfn_c',g:5,x:34,y:49,year:'2024–25',label:{en:'YFN Events',pt:'Eventos YFN'},role:{en:'Events Coordinator',pt:'Coordenadora de Eventos'},desc:{en:'Coordinated events for 250+ students. Disseminated opportunities to underserved communities.',pt:'Coordenou eventos para 250+ estudantes. Disseminou oportunidades para comunidades vulneráveis.'}},
+
+  {id:'e_senac_it',g:6,x:34,y:62,year:'2021–22',label:{en:'SENAC IT Certs',pt:'Certs TI SENAC'},role:{en:'4 IT Certifications',pt:'4 Certificações TI'},desc:{en:'Network Operations, Computer Maintenance, App Development, Technical IT Integrated (SENAC).',pt:'Operações de Rede, Manutenção de Computadores, Desenvolvimento de App, TI Integrado (SENAC).'}},
+  {id:'e_html',g:6,x:34,y:74,year:'2023–24',label:{en:'HTML/CSS/JS/Git',pt:'HTML/CSS/JS/Git'},role:{en:'Self-Directed Certifications',pt:'Certificações Autodirigidas'},desc:{en:'HTML/CSS, JavaScript Logic, Git/GitHub, Project Management, AI Optimization, Business Communication (Alura, Bradesco).',pt:'HTML/CSS, JavaScript, Git/GitHub, Gestão de Projetos, Otimização com IA (Alura, Bradesco).'}},
+  {id:'e_appdev',g:6,x:34,y:86,year:'2021',label:{en:'App Dev (Self-taught)',pt:'App Dev (Autodidata)'},role:{en:'Mental Health Startup',pt:'Startup Saúde Mental'},desc:{en:'Self-taught programming fundamentals for the Mental Health Startup Competition.',pt:'Aprendeu fundamentos de programação de forma autodidata para a Competição de Startup de Saúde Mental.'}}
+];
+
+const AXONS=[
+  {id:'a1',label:{en:'NeuroDiplomacy',pt:'NeuroDiplomacy'},color:'#a78bfa',x:76,y:6,
+   desc:{en:'75+ MUN delegates. 87% improvement with emotional regulation. 5-module training (Debate → Simulation).',pt:'75+ delegados de MUN. 87% de melhora com regulação emocional. Treinamento em 5 módulos.'}},
+  {id:'a2',label:{en:'SelfScope',pt:'SelfScope'},color:'#34d399',x:76,y:21,
+   desc:{en:'Free initiative for peripheral youth in SP. 6 modules: emotional literacy, pattern recognition, regulation, decision-making.',pt:'Iniciativa gratuita para jovens periféricos de SP. 6 módulos: literacia emocional, regulação, decisão.'}},
+  {id:'a3',label:{en:'Hackathon Mentorship',pt:'Mentoria Hackathon'},color:'#fb923c',x:76,y:36,
+   desc:{en:'Mentorship for innovation competitions. Based on 4 years of hackathon experience + NASA nomination.',pt:'Mentoria para competições de inovação. Baseada em 4 anos de experiência + nomeação NASA.'}},
+  {id:'a4',label:{en:'EdTech Platform',pt:'Plataforma EdTech'},color:'#c8a97e',x:76,y:51,
+   desc:{en:'Self-awareness + organizational literacy platform. 4-model framework. 5-stage journey: Education → Action.',pt:'Plataforma conectando autoconhecimento + literacia organizacional. 4 perfis. 5 etapas: Educação → Ação.'}},
+  {id:'a5',label:{en:'Career Dev Hub',pt:'Hub de Carreira'},color:'#60a5fa',x:76,y:66,
+   desc:{en:'Free hub in M60. Curriculum for 300+ members in EQ, mock interviews. Connected to LALA + hackathons.',pt:'Hub gratuito no M60. Currículo para 300+ membros em IE e entrevistas simuladas. Conectado à LALA.'}},
+  {id:'a6',label:{en:'Living Libraries',pt:'Bibliotecas Vivas'},color:'#f472b6',x:76,y:80,
+   desc:{en:'150 seniors + 80 youth. Manual arts circles + oral history. 1,500+ items donated. Intergenerational model.',pt:'150 idosos + 80 jovens. Oficinas manuais + história oral. 1.500+ itens doados. Modelo intergeracional.'}},
+  {id:'a7',label:{en:'NeuroHub',pt:'NeuroHub'},color:'#f472b6',x:76,y:93,
+   desc:{en:'Hub inside M60. Hosts NeuroDiplomacy + HR initiative. Mentored 150+ members. Improved 6 tools.',pt:'Hub no M60. Abriga NeuroDiplomacy + iniciativa HR. Mentorou 150+ membros. Melhorou 6 ferramentas.'}}
+];
+
+const COMBOS={
+  'e_book,e_spmun':{en:'Book Club\'s 5 years of philosophical analysis + SPMUN\'s live high-stakes debate → <strong>NeuroDiplomacy</strong>: structured intellectual depth combined with real-time argumentation under pressure generated the core research question.',pt:'5 anos de análise filosófica do Clube do Livro + debate real no SPMUN → <strong>NeuroDiplomacy</strong>: profundidade intelectual estruturada + argumentação sob pressão geraram a pergunta central de pesquisa.'},
+  'e_m60d,e_book':{en:'Real-time debate observations at M60 + Book Club\'s analytical framework → <strong>NeuroDiplomacy</strong>: watching emotion disrupt argument quality in live debate, combined with philosophical reading, created the research design.',pt:'Observações de debate em tempo real no M60 + framework analítico do Clube do Livro → <strong>NeuroDiplomacy</strong>: observar a emoção disrupting a qualidade argumentativa gerou o design de pesquisa.'},
+  'e_spirit,e_lala':{en:'200+ self-reflection sessions at Spiritist Center + LALA\'s academic socioemotional curriculum → <strong>SelfScope</strong>: lived introspection practice + rigorous academic framework became the 6-module curriculum foundation.',pt:'200+ sessões de autorreflexão + currículo socioemocional acadêmico da LALA → <strong>SelfScope</strong>: prática vivida de introspecção + estrutura acadêmica formaram a base do currículo de 6 módulos.'},
+  'e_mhsc,e_spirit':{en:'Mental Health Startup\'s first attempt at emotional tools + Spiritist Center\'s self-knowledge school → <strong>SelfScope</strong>: from a hackathon prototype to a structured curriculum — the mission clarified over years.',pt:'Primeira tentativa de ferramentas emocionais no Startup + escola de autoconhecimento do Centro Espírita → <strong>SelfScope</strong>: de um protótipo de hackathon a um currículo estruturado — a missão ficou mais clara.'},
+  'e_nasa1,e_hacktagro':{en:'Hacktagro\'s first real hackathon experience + NASA Space Apps\' global recognition → <strong>Hackathon Mentorship Program</strong>: from first competitor to global nominee — 4 years of growth now becoming mentorship.',pt:'Primeira experiência de hackathon no Hacktagro + reconhecimento global no NASA Space Apps → <strong>Mentoria de Hackathon</strong>: de competidora iniciante a indicada global — 4 anos agora se tornando mentoria.'},
+  'e_concentrix,e_yfn':{en:'480+ behavioral interviews at Concentrix + leading Youth For Nations HR team → <strong>Career Dev Hub</strong>: deep recruitment expertise + youth community leadership created the curriculum and infrastructure.',pt:'480+ entrevistas comportamentais na Concentrix + liderança de RH no Youth For Nations → <strong>Hub de Carreira</strong>: especialização em recrutamento + liderança comunitária criaram o currículo e a infraestrutura.'},
+  'e_concentrix,e_rh_spec':{en:'Hands-on HR at Concentrix + Coursera HR Specialization → <strong>EdTech Platform</strong> + <strong>Career Hub</strong>: the gap between institutional HR and real human potential, witnessed daily, became the core problem both projects solve.',pt:'Prática de RH na Concentrix + Especialização em RH no Coursera → <strong>Plataforma EdTech</strong> + <strong>Hub de Carreira</strong>: a lacuna entre RH institucional e potencial humano real tornou-se o problema central a resolver.'},
+  'e_neurohub,e_living':{en:'NeuroHub\'s online community organizing + Living Libraries\' physical intergenerational model → <strong>EdTech Platform</strong>: two community experiments — digital and physical — that revealed how people need both systemic understanding and human connection.',pt:'Organização de comunidade online do NeuroHub + modelo intergeracional físico das Bibliotecas Vivas → <strong>Plataforma EdTech</strong>: dois experimentos comunitários — digital e físico — que revelaram como as pessoas precisam tanto de compreensão sistêmica quanto de conexão humana.'},
+  'e_senac_it,e_html':{en:'SENAC\'s 4 IT certifications + self-directed HTML/CSS/JS/Git → <strong>EdTech Platform</strong> + <strong>SelfScope</strong>: the technical foundation that makes it possible to build the tools, not just imagine them.',pt:'4 certificações TI do SENAC + HTML/CSS/JS/Git autodirigido → <strong>Plataforma EdTech</strong> + <strong>SelfScope</strong>: a base técnica que torna possível construir as ferramentas, não apenas imaginá-las.'},
+  'e_m60d,e_m60p':{en:'M60 Debate\'s live performance under pressure + M60 Press Corps\' behavioral analysis → <strong>NeuroDiplomacy</strong>: competing AND observing simultaneously revealed that emotional state is the key variable in argumentative quality.',pt:'Desempenho ao vivo no Debate M60 + análise comportamental no Press Corps → <strong>NeuroDiplomacy</strong>: competir E observar simultaneamente revelou que o estado emocional é a variável chave na qualidade argumentativa.'}
+};
+
+/* ──────────────────────────────────────────
+   NEURAL CANVAS BUILD
+────────────────────────────────────────── */
+let nodeEls={},axonEls={};
+let sel=[],hov=null;
+
+function buildNeuralCanvas(){
+  const canvas=document.getElementById('n-canvas');
+  // Clear previous nodes (but keep SVG)
+  canvas.querySelectorAll('.exp-node,.axon-node,.corpo-node,.yr-marker').forEach(el=>el.remove());
+
+  // Year markers
+  const yrs=[{t:'2021',y:4},{t:'2022',y:50},{t:'2023–24',y:60},{t:'2025',y:68},{t:'2026',y:86}];
+  yrs.forEach(yr=>{
+    const d=document.createElement('div');
+    d.className='yr-marker';d.textContent=yr.t;
+    d.style.left='2%';d.style.top=yr.y+'%';
+    canvas.appendChild(d);
+  });
+
+  // Experience nodes
+  EXP.forEach(e=>{
+    const el=document.createElement('div');
+    el.className='exp-node';el.id=e.id;
+    el.setAttribute('tabindex','0');el.setAttribute('role','button');
+    el.style.left=e.x+'%';el.style.top=e.y+'%';
+    const color=GRP[e.g].color;
+    const size=34;
+    el.innerHTML=`<div class="exp-circle" style="width:${size}px;height:${size}px;background:rgba(${hr(color)},.12);border:1.5px solid ${color};" data-color="${color}">
+      <span style="font-size:9px;font-family:monospace;color:${color};font-weight:700;opacity:.85">${e.year.slice(-2)}</span>
+    </div>
+    <div class="exp-lbl">${e.label[lang]}</div>`;
+    el.addEventListener('mouseenter',()=>onHov(e.id));
+    el.addEventListener('mouseleave',()=>onLeave());
+    el.addEventListener('click',()=>onClk(e.id));
+    el.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' ')onClk(e.id);});
+    canvas.appendChild(el);
+    nodeEls[e.id]=el;
+  });
+
+  // Corpo celular
+  const corpo=document.createElement('div');
+  corpo.className='corpo-node';corpo.id='corpo';
+  corpo.style.left='55%';corpo.style.top='50%';
+  corpo.innerHTML=`<div class="corpo-inner"><div class="corpo-lbl" data-t="cn">${T[lang]['cn']}</div></div>`;
+  corpo.addEventListener('mouseenter',()=>onCorpoHov());
+  corpo.addEventListener('mouseleave',()=>onLeave());
+  canvas.appendChild(corpo);
+
+  // Axon nodes
+  AXONS.forEach(a=>{
+    const el=document.createElement('div');
+    el.className='axon-node';el.id=a.id;
+    el.style.left=a.x+'%';el.style.top=a.y+'%';
+    el.innerHTML=`<div class="axon-box" style="border-color:${a.color}44;color:${a.color};">
+      <div class="axon-n">✦</div>
+      <div class="axon-t">${a.label[lang]}</div>
+    </div>`;
+    el.addEventListener('mouseenter',ev=>onAxonHov(a.id,ev));
+    el.addEventListener('mouseleave',()=>onLeave());
+    canvas.appendChild(el);
+    axonEls[a.id]=el;
+  });
+}
+
+function hr(hex){
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+/* ──────────────────────────────────────────
+   CONNECTION DRAWING
+────────────────────────────────────────── */
+function getC(id){
+  const canvas=document.getElementById('n-canvas');
+  const cr=canvas.getBoundingClientRect();
+  let el;
+  if(id==='corpo') el=document.getElementById('corpo');
+  else if(nodeEls[id]) el=nodeEls[id];
+  else if(axonEls[id]) el=axonEls[id];
+  if(!el) return null;
+  const r=el.getBoundingClientRect();
+  return{x:r.left-cr.left+r.width/2,y:r.top-cr.top+r.height/2};
+}
+
+function drawConn(ids){
+  const svg=document.getElementById('n-svg');
+  svg.querySelectorAll('.cp').forEach(p=>p.remove());
+  if(!ids||ids.length===0) return;
+  const corpoC=getC('corpo');
+  if(!corpoC) return;
+
+  // Collect active axons
+  const actAxons=new Set();
+  ids.forEach(id=>{
+    const e=EXP.find(x=>x.id===id);
+    if(e) GRP[e.g].axons.forEach(a=>actAxons.add(a));
+  });
+
+  ids.forEach((id,i)=>{
+    const e=EXP.find(x=>x.id===id);
+    if(!e) return;
+    const ec=getC(id);
+    if(!ec) return;
+    const col=GRP[e.g].color;
+    drawPath(svg,ec,corpoC,col,i*60);
+  });
+
+  actAxons.forEach((aid,i)=>{
+    const ax=AXONS.find(a=>a.id===aid);
+    if(!ax) return;
+    const ac=getC(aid);
+    if(!ac) return;
+    drawPath(svg,corpoC,ac,ax.color,ids.length*60+i*40);
+    // Glow axon
+    const el=axonEls[aid];
+    if(el) el.querySelector('.axon-box').style.boxShadow=`0 0 18px ${ax.color}55`;
+  });
+
+  // Highlight same-group nodes
+  Object.values(nodeEls).forEach(el=>{
+    const nid=el.id;
+    const e=EXP.find(x=>x.id===nid);
+    const inGroup=ids.some(sid=>{
+      const se=EXP.find(x=>x.id===sid);
+      return se&&e&&se.g===e.g;
+    });
+    el.classList.toggle('lit',inGroup&&!ids.includes(nid));
+    el.classList.toggle('dim',!inGroup&&!ids.includes(nid));
+  });
+}
+
+function drawPath(svg,from,to,color,delay=0){
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+  const dx=to.x-from.x,dy=to.y-from.y;
+  const cp1x=from.x+dx*.45,cp1y=from.y,cp2x=to.x-dx*.45,cp2y=to.y;
+  path.setAttribute('d',`M ${from.x} ${from.y} C ${cp1x} ${cp1y} ${cp2x} ${cp2y} ${to.x} ${to.y}`);
+  path.setAttribute('fill','none');
+  path.setAttribute('stroke',color);
+  path.setAttribute('stroke-width','1.5');
+  path.setAttribute('opacity','0.75');
+  path.setAttribute('filter','url(#glow)');
+  path.classList.add('cp');
+  path.style.strokeDasharray='800';
+  path.style.strokeDashoffset='800';
+  path.style.transition=`stroke-dashoffset .5s ease ${delay}ms`;
+  svg.appendChild(path);
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{ path.style.strokeDashoffset='0'; });
+  });
+}
+
+function clearConn(){
+  document.getElementById('n-svg').querySelectorAll('.cp').forEach(p=>p.remove());
+  Object.values(nodeEls).forEach(el=>{el.classList.remove('lit','dim');el.querySelector('.exp-circle').style.boxShadow='';});
+  Object.values(axonEls).forEach(el=>el.querySelector('.axon-box').style.boxShadow='');
+}
+
+// Add SVG defs
+function initSVG(){
+  const svg=document.getElementById('n-svg');
+  svg.innerHTML=`<defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>`;
+}
+
+/* ──────────────────────────────────────────
+   INTERACTIONS
+────────────────────────────────────────── */
+function onHov(id){
+  hov=id;
+  const active=[...new Set([...sel,id])];
+  drawConn(active);
+  showExpTT(id);
+  // Glow hovered
+  const e=EXP.find(x=>x.id===id);
+  if(e&&nodeEls[id]){
+    nodeEls[id].querySelector('.exp-circle').style.boxShadow=`0 0 20px 4px ${GRP[e.g].color}55`;
+  }
+}
+
+function onLeave(){
+  hov=null;
+  if(sel.length>0){
+    drawConn(sel);
+    if(sel.length===2) showComboTT(sel[0],sel[1]);
+    else showExpTT(sel[0]);
+  } else {
+    clearConn();
+    hideTT();
+  }
+  Object.values(nodeEls).forEach(el=>{el.style.opacity='';el.querySelector('.exp-circle').style.boxShadow='';});
+}
+
+function onClk(id){
+  const idx=sel.indexOf(id);
+  if(idx>-1){
+    sel.splice(idx,1);
+    nodeEls[id]&&nodeEls[id].classList.remove('sel');
+  } else {
+    if(sel.length>=2){nodeEls[sel[0]]&&nodeEls[sel[0]].classList.remove('sel');sel.shift();}
+    sel.push(id);
+    nodeEls[id]&&nodeEls[id].classList.add('sel');
+  }
+  drawConn(sel.length>0?sel:[hov].filter(Boolean));
+  if(sel.length===2) showComboTT(sel[0],sel[1]);
+  else if(sel.length===1) showExpTT(sel[0]);
+  else hideTT();
+}
+
+function onCorpoHov(){
+  // Highlight all connections dimly
+  drawConn(EXP.slice(0,3).map(e=>e.id));
+  const tt=document.getElementById('tooltip');
+  tt.innerHTML=`<span class="tt-g" style="color:var(--accent)">Corpo Celular</span>
+    <div class="tt-title" style="color:var(--accent)" data-t="cn">${T[lang]['cn']}</div>
+    <div class="tt-desc" style="margin-top:8px;font-style:italic;font-size:.8rem;">${T[lang]['ct1'].replace(/<[^>]*>/g,'')}</div>`;
+  positionTT(window.innerWidth/2,300);
+  tt.classList.add('show');
+}
+
+function onAxonHov(id,ev){
+  const ax=AXONS.find(a=>a.id===id);
+  if(!ax) return;
+  const feeders=EXP.filter(e=>GRP[e.g].axons.includes(id)).slice(0,3).map(e=>e.id);
+  drawConn(feeders);
+  const tt=document.getElementById('tooltip');
+  tt.innerHTML=`<span class="tt-g" style="color:${ax.color}">${T[lang]['an']}</span>
+    <div class="tt-title" style="color:${ax.color}">${ax.label[lang]}</div>
+    <div class="tt-desc" style="margin-top:8px">${ax.desc[lang]}</div>`;
+  if(ev) positionTT(ev.clientX,ev.clientY);
+  tt.classList.add('show');
+}
+
+function showExpTT(id){
+  const e=EXP.find(x=>x.id===id);if(!e) return;
+  const col=GRP[e.g].color;
+  const gname=GRP[e.g].name[lang];
+  const axTags=GRP[e.g].axons.map(aid=>{const ax=AXONS.find(a=>a.id===aid);return ax?`<span class="tt-ax" style="color:${ax.color};border-color:${ax.color}44">${ax.label[lang]}</span>`:''}).join('');
+  const hint=T[lang]['tt-hint'];const feeds=T[lang]['tt-feeds'];
+  const tt=document.getElementById('tooltip');
+  tt.innerHTML=`<span class="tt-g" style="color:${col}">${gname}</span>
+    <div class="tt-title">${e.label[lang]}</div>
+    <div class="tt-role">${e.role[lang]}</div>
+    <div class="tt-desc">${e.desc[lang]}</div>
+    <div class="tt-axons"><span style="font-size:.65rem;color:var(--muted);font-family:monospace;margin-right:5px">${feeds}</span>${axTags}</div>
+    <div class="tt-hint">${hint}</div>`;
+  positionByNode(id);
+  tt.classList.add('show');
+}
+
+function showComboTT(id1,id2){
+  const key=[id1,id2].sort().join(',');
+  const msg=COMBOS[key];
+  const e1=EXP.find(x=>x.id===id1),e2=EXP.find(x=>x.id===id2);
+  if(!e1||!e2) return;
+  const sharedAxons=[...new Set([...GRP[e1.g].axons,...GRP[e2.g].axons])];
+  const axTags=sharedAxons.map(aid=>{const ax=AXONS.find(a=>a.id===aid);return ax?`<span class="tt-ax" style="color:${ax.color};border-color:${ax.color}44">${ax.label[lang]}</span>`:''}).join('');
+  const comboText=msg?msg[lang]:`<strong>${e1.label[lang]}</strong> + <strong>${e2.label[lang]}</strong> → ${sharedAxons.map(a=>{const ax=AXONS.find(x=>x.id===a);return ax?ax.label[lang]:''}).join(', ')}`;
+  const head=T[lang]['tt-ch'];
+  const tt=document.getElementById('tooltip');
+  tt.innerHTML=`<span class="tt-g" style="color:var(--accent)">${e1.label[lang]} + ${e2.label[lang]}</span>
+    <div class="tt-combo"><span class="tt-combo-hd">${head}</span>${comboText}</div>
+    <div class="tt-axons">${axTags}</div>`;
+  // Pulse corpo
+  const ci=document.querySelector('.corpo-inner');
+  if(ci) ci.animate([{boxShadow:'0 0 0 0 rgba(200,169,126,.5)'},{boxShadow:'0 0 0 30px rgba(200,169,126,0)'}],{duration:500,iterations:2});
+  // Position between nodes
+  const c1=getC(id1),c2=getC(id2);
+  if(c1&&c2){
+    const canvas=document.getElementById('n-canvas'),cr=canvas.getBoundingClientRect();
+    positionTT(cr.left+(c1.x+c2.x)/2,cr.top+(c1.y+c2.y)/2);
+  }
+  tt.classList.add('show');
+}
+
+function positionByNode(id){
+  const el=nodeEls[id];if(!el) return;
+  const r=el.getBoundingClientRect();
+  positionTT(r.left+r.width/2,r.top);
+}
+
+function positionTT(cx,cy){
+  const tt=document.getElementById('tooltip');
+  tt.style.visibility='hidden';tt.classList.add('show');
+  const tw=tt.offsetWidth,th=tt.offsetHeight;
+  tt.style.visibility='';
+  let x=cx-tw/2,y=cy-th-16;
+  if(x<8) x=8;if(x+tw>window.innerWidth-8) x=window.innerWidth-8-tw;
+  if(y<8) y=cy+24;
+  tt.style.left=x+'px';tt.style.top=y+'px';
+}
+
+function hideTT(){document.getElementById('tooltip').classList.remove('show');}
+
+/* Mobile fallback */
+function renderMobile(){
+  const m=document.getElementById('n-mobile');m.innerHTML='';
+  const grouped={};
+  EXP.forEach(e=>{const gname=GRP[e.g].name[lang];if(!grouped[gname])grouped[gname]=[];grouped[gname].push(e);});
+  Object.entries(grouped).forEach(([gn,exps])=>{
+    const yr=document.createElement('div');yr.className='nm-yr';yr.textContent=gn;m.appendChild(yr);
+    exps.forEach(e=>{
+      const c=document.createElement('div');c.className='nm-card';
+      const col=GRP[e.g].color;
+      c.innerHTML=`<div class="nm-dot" style="background:${col}"></div><div><div class="nm-title">${e.label[lang]}</div><div class="nm-role">${e.role[lang]}</div></div>`;
+      m.appendChild(c);
+    });
+  });
+}
+
+/* ──────────────────────────────────────────
+   GENERAL ANIMATIONS & INIT
+────────────────────────────────────────── */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+
+function initReveal(){
+  document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+}
+
+// Counter
+const cntObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target,tgt=+el.dataset.cnt,dur=1400,start=Date.now();
+      const tick=()=>{const p=Math.min((Date.now()-start)/dur,1),v=Math.round((1-Math.pow(1-p,3))*tgt);el.textContent=v.toLocaleString();if(p<1)requestAnimationFrame(tick);};
+      tick();cntObs.unobserve(el);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-cnt]').forEach(el=>cntObs.observe(el));
+
+// Cursor
+const cur=document.getElementById('cur');
+let mx=0,my=0,cx2=0,cy2=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function animC(){cx2+=(mx-cx2)*.14;cy2+=(my-cy2)*.14;cur.style.left=cx2+'px';cur.style.top=cy2+'px';requestAnimationFrame(animC);})();
+document.querySelectorAll('a,button,.exp-node,.axon-node,.card,.hack,.tl-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2)';cur.style.borderColor='var(--g4)';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.borderColor='var(--accent)';});
+});
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>80);
+},{passive:true});
+
+// Smooth anchor
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+// Click outside deselects
+document.addEventListener('click',e=>{
+  const canvas=document.getElementById('n-canvas');
+  if(canvas&&!canvas.contains(e.target)){
+    sel.forEach(id=>nodeEls[id]&&nodeEls[id].classList.remove('sel'));
+    sel=[];clearConn();hideTT();
+  }
+});
+
+// Resize: redraw connections
+let rsTO;
+window.addEventListener('resize',()=>{
+  clearTimeout(rsTO);
+  rsTO=setTimeout(()=>{
+    buildNeuralCanvas();
+    if(sel.length) drawConn(sel);
+  },200);
+},{passive:true});
+
+// ─── INIT ───
+buildTimeline();
+buildNeuralCanvas();
+initReveal();
+</script>
+</body>
+</html>
